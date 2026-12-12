@@ -54,7 +54,7 @@ export function Navbar({
           </span>
         </button>
 
-        <nav className="hidden items-center gap-7 md:flex" aria-label="Primary Navigation">
+        <nav className="hidden items-center gap-5 lg:gap-7 md:flex" aria-label="Primary Navigation">
           {navLinks.map((item) => (
             <button
               key={item.id}

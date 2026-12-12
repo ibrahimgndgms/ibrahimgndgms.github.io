@@ -109,9 +109,9 @@ export const UI_COPY: Record<
 > = {
   en: {
     nav: {
-      projects: 'Projects',
-      stack: 'Tech Stack',
-      timeline: 'Experience',
+      projects: 'Personal Projects',
+      stack: 'Technical Stack',
+      timeline: 'Experience & Education',
       learning: 'SAP Learning',
       contact: 'Contact',
     },
@@ -188,7 +188,7 @@ export const UI_COPY: Record<
       ],
     },
     contact: {
-      eyebrow: 'Get in Touch',
+      eyebrow: 'Contact',
       title: 'Let’s Build Reliable SAP Systems',
       subtitle:
         'Available for SAP ABAP / BTP RAP Developer roles, global consultancy teams, long-term internships, and enterprise integration projects.',
@@ -205,8 +205,8 @@ export const UI_COPY: Record<
   },
   tr: {
     nav: {
-      projects: 'Projeler',
-      stack: 'Yetkinlik Matrisi',
+      projects: 'Kişisel Projelerim',
+      stack: 'Teknik Yetkinlikler',
       timeline: 'Deneyim & Eğitim',
       learning: 'SAP Eğitimleri',
       contact: 'İletişim',
@@ -271,7 +271,7 @@ export const UI_COPY: Record<
     },
     timeline: {
       eyebrow: 'Deneyim & Akademik Yolculuk',
-      title: 'Deneyim & Eğitim Zaman Çizelgesi',
+      title: 'Deneyim & Eğitim',
       subtitle:
         'Canlı S/4HANA entegrasyon teslimatları, SAP ABAP staj projeleri, kodlama eğitmenliği ve %100 İngilizce Bilgisayar Mühendisliği geçmişi.',
       experienceTag: 'Deneyim',
