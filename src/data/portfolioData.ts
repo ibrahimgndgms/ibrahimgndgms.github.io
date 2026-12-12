@@ -502,189 +502,188 @@ action ( features : instance, authorization : update )
   {
     id: 'fleet-management',
     category: 'abap-cloud',
-    categoryLabel: { en: 'ABAP Cloud & RAP', tr: 'ABAP Cloud & RAP' },
-    badge: { en: 'Managed RAP strict(2)', tr: 'Managed RAP strict(2)' },
+    categoryLabel: { en: 'SAP BTP ABAP Cloud', tr: 'SAP BTP ABAP Cloud' },
+    badge: { en: '3-Level Managed RAP', tr: '3 Seviyeli Managed RAP' },
     badgeTone: 'blue',
-    date: { en: '2026', tr: '2026' },
+    date: { en: 'Dec 2026', tr: 'Ara 2026' },
     title: {
-      en: 'Fleet Management System',
-      tr: 'Filo Yönetim Sistemi',
+      en: 'Smart Fleet & Maintenance Logistics Cockpit',
+      tr: 'Akıllı Filo & Bakım Lojistik Kokpiti',
     },
     subtitle: {
-      en: 'Managed RAP (strict 2, Draft), CDS View Entities, Dynamic Feature Control & Instance/Global Auth',
-      tr: 'Managed RAP (strict 2, Draft), CDS View Entities, Dynamic Feature Control ve Instance/Global Yetkilendirme',
+      en: '3-Level Managed RAP (strict 2, Draft), Early Numbering, Factory Action, Abstract Entity & DCL',
+      tr: '3 Seviyeli Managed RAP (strict 2, Draft), Early Numbering, Factory Action, Abstract Entity ve DCL',
     },
     shortSummary: {
-      en: 'ABAP Cloud vehicle fleet lifecycle app built with Managed RAP, dynamic feature control, instance/global auth, and ABAP Unit tests.',
-      tr: 'Managed RAP, dinamik özellik kontrolü, instance/global yetkilendirme ve ABAP Unit testleriyle ABAP Cloud filo yönetimi.',
+      en: '3-level Managed RAP (strict 2, Draft) fleet & maintenance app with early numbering, copy factory action, chained cost/status sync, and DCL.',
+      tr: '3 seviyeli Managed RAP (strict 2, Draft) mimarisinde early numbering, kopyalama aksiyonu, zincirleme maliyet/durum senkronizasyonu ve DCL destekli filo yönetimi.',
     },
-    systemObject: 'ZR_FLEET_VEH_06 · ZR_FLEET_MNT_06 · ZR_FLEET_ITEM_06',
+    systemObject: 'ZUI_FLEET_O4_06 · ZR_FLEET_VEH_06',
     githubUrl: 'https://github.com/ibrahimgndgms/smart-fleet-rap-cockpit',
     challenge: {
-      en: 'Corporate fleet operations require lifecycle state governance for vehicles—controlling operational availability, preventing unauthorized edits based on user privileges and vehicle state, and supporting safe draft editing.',
-      tr: 'Kurumsal araç filosunun yaşam döngüsü yönetiminde; araç durum geçişlerinin güvenli kontrolü, kullanıcı rolü ve araç statüsüne göre işlem kısıtlanması ve veri kaybını önleyen taslak (Draft) düzenleme ihtiyacı.',
+      en: 'Corporate fleet logistics require governing a 3-tier operational hierarchy (Vehicles → Maintenance Orders → Spare Part Items) with human-readable sequential keys, real-time cost aggregation, synchronized vehicle availability statuses, and strict business validations such as preventing mileage rollbacks.',
+      tr: 'Kurumsal filo ve bakım-onarım süreçlerinde 3 seviyeli hiyerarşinin (Araç → Bakım İş Emri → Yedek Parça Kalemleri) okunabilir ardışık anahtarlarla yönetilmesi, anlık maliyet toplamlarının hesaplanması, araç statüsünün iş emirleriyle senkronize edilmesi ve kilometre düşürme gibi tutarsızlıkların engellenmesi gerekiyordu.',
     },
     solution: {
-      en: 'Architected a strictly Clean Core Managed RAP application (strict ( 2 ), Draft-enabled) featuring normalized CDS View Entities, Dynamic Feature Control (get_instance_features), combined Instance & Global Authorizations, Fiori Elements UI annotations, and automated ABAP Unit test coverage.',
-      tr: 'Managed RAP (strict ( 2 ), Draft) mimarisinde CDS View Entities, Dynamic Feature Control (get_instance_features), Instance & Global Authorizations katmanı, Metadata Extensions tabanlı Fiori Elements arayüzü ve ABAP Unit testleriyle uçtan uca filo yönetimi geliştirildi.',
+      en: 'Built a 3-level Managed RAP (strict 2, Draft) OData V4 Fiori Elements application with active+draft Early Numbering, a CopyVehicle Factory Action, a parameterized closing popup (ZA_CLOSE_ORDER_06), chained cross-entity EML determinations, Clean Core Message Class (ZMC_FLEET_06), Dynamic Feature Control, and plant-based DCL/instance authorization (ZAO_FLEET).',
+      tr: 'Aktif ve taslak tablolarını birlikte denetleyen Early Numbering, CopyVehicle Factory Action, parametreli iş emri kapatma popup aksiyonu (ZA_CLOSE_ORDER_06), zincirleme EML determination akışları, Clean Core Message Class (ZMC_FLEET_06), Dynamic Feature Control ve tesis bazlı DCL/instance yetkilendirme (ZAO_FLEET) ile 3 seviyeli Managed RAP OData V4 Fiori Elements uygulaması geliştirildi.',
     },
     highlights: [
-      { en: 'Managed RAP strict ( 2 ) + Full Draft Handling', tr: 'Managed RAP strict ( 2 ) + Tam Draft Yönetimi' },
-      { en: 'Dynamic Feature Control (get_instance_features)', tr: 'Dynamic Feature Control (get_instance_features)' },
-      { en: 'Instance & Global Auth + ABAP Unit Tests', tr: 'Instance & Global Yetkilendirme + ABAP Unit' },
+      {
+        en: '3-Level Composition (Vehicle → Orders → Items) + Draft',
+        tr: '3 Seviyeli Composition (Araç → İş Emri → Parça) + Draft',
+      },
+      {
+        en: 'Early Numbering, Copy Factory Action & Closing Popup',
+        tr: 'Early Numbering, Kopyalama Factory Action & Kapanış Popup',
+      },
+      {
+        en: 'Chained EML Cost/Status Sync & Plant DCL Auth (ZAO_FLEET)',
+        tr: 'Zincirleme EML Maliyet/Durum Senkronizasyonu & DCL (ZAO_FLEET)',
+      },
     ],
     tags: [
-      'ABAP Cloud',
+      'SAP BTP ABAP Cloud',
       'Managed RAP (strict 2)',
+      '3-Level Composition',
       'Draft',
-      'CDS View Entities',
-      'Dynamic Feature Control',
-      'Instance/Global Auth',
-      'Fiori Elements',
-      'OData V4',
-      'ABAP Unit',
+      'Early Numbering',
+      'Factory Action',
+      'Abstract Entity',
+      'Side Effects',
+      'DCL & Instance Auth',
+      'OData V4 & Fiori Elements',
     ],
     architectureFlow: [
       {
-        label: 'Fleet DB & Draft',
-        sublabel: { en: 'Active + Draft Tables', tr: 'Aktif + Draft Tabloları' },
+        label: '3-Level DB & Draft',
+        sublabel: { en: 'veh / mnt / item (+ _d)', tr: 'veh / mnt / item (+ _d)' },
         layer: 'source',
       },
       {
-        label: 'CDS View Entities',
-        sublabel: { en: 'Interface & Projection', tr: 'Interface & Projection' },
+        label: 'CDS & DCL',
+        sublabel: { en: 'ZR_ / ZC_ + Plant DCL', tr: 'ZR_ / ZC_ + Tesis DCL' },
         layer: 'core',
       },
       {
         label: 'Behavior Pool',
-        sublabel: { en: 'Feature & Auth Control', tr: 'Feature & Yetki Kontrolü' },
+        sublabel: { en: 'Chained EML · Early Num.', tr: 'Zincirleme EML · Early Num.' },
         layer: 'core',
       },
       {
         label: 'OData V4 UI',
-        sublabel: { en: 'Service Binding', tr: 'Servis Bağlaması' },
+        sublabel: { en: 'ZUI_FLEET_O4_06', tr: 'ZUI_FLEET_O4_06' },
         layer: 'service',
       },
-      {
-        label: 'Fiori Elements',
-        sublabel: { en: 'ABAP Unit Verified', tr: 'ABAP Unit Doğrulamalı' },
-        layer: 'ui',
-      },
     ],
-    screenshots: [],
-    blueprintTitle: {
-      en: 'RAP Runtime & Security Blueprint',
-      tr: 'RAP Çalışma Zamanı & Güvenlik Mimarisi',
-    },
-    blueprintSubtitle: {
-      en: 'Clean Core ABAP Cloud Architecture',
-      tr: 'Clean Core ABAP Cloud Katmanları',
-    },
-    blueprintItems: [
+    screenshots: [
       {
-        label: 'strict ( 2 ) + with draft',
-        detail: {
-          en: 'Enforces modern RAP compliance, draft activate/edit/discard lifecycle, and optimistic ETag locking.',
-          tr: 'Modern RAP uyumluluğu, taslak kaydet/düzenle/iptal döngüsü ve ETag eşzamanlılık kilidi.',
+        src: './screenshots/fleet-management/01-vehicles-list-report.png',
+        tag: { en: 'Fiori List Report (Vehicles)', tr: 'Araç Filosu List Report' },
+        caption: {
+          en: 'Fiori Elements List Report displaying 10 seeded vehicles, #TEXT_FIRST plant names, semantic criticality badges (MUSAIT / BAKIMDA / SRVS DISI), and CopyVehicle / setOutOfService toolbar actions.',
+          tr: 'Seed sınıfıyla yüklenen 10 aracı, #TEXT_FIRST tesis adlarını, renkli durum rozetlerini (MUSAIT / BAKIMDA / SRVS DISI) ve Aracı Kopyala / Hizmet Dışı Yap aksiyonlarını sunan List Report.',
         },
-        badge: 'BDEF',
       },
       {
-        label: 'get_instance_features',
-        detail: {
-          en: 'Dynamically enables/disables custom fleet actions and update/delete operations per vehicle lifecycle status.',
-          tr: 'Araç statüsüne göre özel filo aksiyonlarını ve güncelleme/silme işlemlerini dinamik kontrol eder.',
+        src: './screenshots/fleet-management/02-vehicle-object-page.png',
+        tag: { en: 'Level 1 → 2 · Vehicle & Orders', tr: '1. → 2. Seviye · Araç & İş Emirleri' },
+        caption: {
+          en: 'Vehicle Object Page (06 ANK 505) showing header details and its 0..* Maintenance Orders composition table with rolled-up order costs.',
+          tr: 'Araç detay sayfası (06 ANK 505) ve altında toplam maliyetleri hesaplanmış 0..* Bakım İş Emirleri tablosu.',
         },
-        badge: 'EML',
       },
       {
-        label: 'Instance & Global Auth',
-        detail: {
-          en: 'Dual-layer authorization separating global create/read permissions from record-specific operational controls.',
-          tr: 'Genel erişim haklarını kayıt bazlı operasyonel yetkilerden ayıran çift katmanlı güvenlik.',
+        src: './screenshots/fleet-management/03-order-items-grandchild.png',
+        tag: { en: 'Level 2 → 3 · Order & Spare Parts', tr: '2. → 3. Seviye · İş Emri & Parça Kalemleri' },
+        caption: {
+          en: 'Maintenance Order Object Page (0000000001) displaying 3 Grandchild spare-part items summing to 9,900.00 TRY, closing note, and disabled Complete Order action for closed (CL) status.',
+          tr: '3 alt yedek parça kaleminden 9,900.00 TRY toplam maliyet hesaplanan iş emri detayı; kapalı (CL) statüde İş Emrini Tamamla aksiyonu Dynamic Feature Control ile pasifleştirilmiş.',
         },
-        badge: 'AUTH',
       },
       {
-        label: 'ABAP Unit Test Suite',
-        detail: {
-          en: 'Automated unit tests verifying EML behavior, state transitions, and authorization outcomes cleanly.',
-          tr: 'EML iş mantığı, durum geçişleri ve yetkilendirme senaryolarını doğrulayan otomatik birim testleri.',
+        src: './screenshots/fleet-management/04-complete-order-popup.png',
+        tag: { en: 'Abstract Entity Popup (ZA_CLOSE_ORDER_06)', tr: 'Abstract Entity Kapanış Diyaloğu' },
+        caption: {
+          en: 'Parameterized CompleteOrder action driven by ZA_CLOSE_ORDER_06 Abstract Entity, capturing Completion Date and Closing Note before closing the order and syncing vehicle status.',
+          tr: 'ZA_CLOSE_ORDER_06 Abstract Entity ile açılan İş Emrini Tamamla diyaloğu; tamamlanma tarihi ve kapanış notunu alarak iş emrini kapatıp araç statüsünü günceller.',
         },
-        badge: 'AUNIT',
+      },
+      {
+        src: './screenshots/fleet-management/05-draft-mileage-validation.png',
+        tag: { en: 'Draft Validation (ZMC_FLEET_06 / 001)', tr: 'Draft Kilometre Doğrulaması (ZMC_FLEET_06)' },
+        caption: {
+          en: 'Draft-mode validateMileage check using Clean Core Message Class ZMC_FLEET_06 (001), highlighting the field and blocking mileage values lower than the current 179,600 km record.',
+          tr: 'Clean Core mesaj sınıfı ZMC_FLEET_06 (001) ile çalışan validateMileage kontrolü; mevcut 179,600 km değerinden düşük girişi alan bazlı uyarıyla engeller.',
+        },
       },
     ],
     technicalObjects: [
       {
-        layer: { en: 'Database & Master Tables', tr: 'Veritabanı & Ana Veri Tabloları' },
-        objectName: 'zfleet_veh_06, zfleet_mnt_06, zfleet_item_06, zfleet_plant_t, zfleet_part_t',
+        layer: { en: '3-Level DB, Draft & Seed', tr: '3 Seviyeli DB, Draft & Seed' },
+        objectName: 'zfleet_veh_06, zfleet_mnt_06, zfleet_item_06 (+ _d) · ZCL_FLEET_SEED_06',
         purpose: {
-          en: '3-level vehicle, maintenance order, and spare part persistence backed by plant and part master data.',
-          tr: 'Üretim yeri ve parça ana verileriyle desteklenen 3 seviyeli araç, bakım siparişi ve yedek parça tabloları.',
+          en: 'Active and draft persistence for Vehicles, Maintenance Orders, and Spare Part Items, plus master data (zfleet_plant_t, zfleet_part_t) and demo data seed class.',
+          tr: 'Araç, bakım iş emri ve yedek parça kalemleri için aktif/taslak tabloları, tesis/parça ana verileri ve otomatik test verisi üretici sınıfı.',
         },
       },
       {
-        layer: { en: 'CDS View Entities & Value Helps', tr: 'CDS View Entities & Value Help' },
-        objectName: 'ZR_FLEET_VEH_06 / MNT_06 / ITEM_06 · ZI_FLEET_PLANT_VH_06 · ZI_FLEET_PART_VH_06',
+        layer: { en: 'CDS Hierarchy & Value Helps', tr: 'CDS Hiyerarşisi & Value Help' },
+        objectName: 'ZR_FLEET_VEH_06 / MNT_06 / ITEM_06 · ZC_FLEET_*_06 · ZI_FLEET_*_VH_06',
         purpose: {
-          en: 'Normalized 3-level RAP composition model with dedicated F4 plant and spare-part Value Helps.',
-          tr: 'Normalize edilmiş 3 seviyeli RAP hiyerarşisi ve fabrika/yedek parça F4 seçim yardımları.',
+          en: '3-level composition with grandchild-to-root _Vehicle delegation, StatusCriticality badges, and F4 Plant/Part Value Helps.',
+          tr: 'Grandchild düğümün kök _Vehicle varlığına bağlandığı 3 seviyeli CDS hiyerarşisi, durum rozetleri ve Tesis/Parça F4 seçim yardımları.',
         },
       },
       {
-        layer: { en: 'Transactional Behavior & Security', tr: 'İşlemsel Davranış & Güvenlik' },
-        objectName: 'Managed BDEF (strict 2, Draft) · get_instance_features · Instance/Global Auth',
+        layer: { en: 'BDEF, Actions & Abstract Entity', tr: 'BDEF, Aksiyonlar & Abstract Entity' },
+        objectName: 'ZBP_R_FLEET_VEH_06 · ZA_CLOSE_ORDER_06 · ZMC_FLEET_06',
         purpose: {
-          en: 'State-driven UI feature control, dual global/instance authorization, and clean draft lifecycle.',
-          tr: 'Durum bazlı dinamik UI kontrolü, global/instance yetkilendirme ve taslak yaşam döngüsü.',
+          en: 'Managed strict(2) Draft behavior, active+draft Early Numbering, CopyVehicle Factory Action, CompleteOrder popup, chained EML determinations, and i18n Message Class.',
+          tr: 'Managed strict(2) Draft davranışı, aktif+taslak Early Numbering, CopyVehicle Factory Action, CompleteOrder popup, zincirleme EML ve çoklu dil mesaj sınıfı.',
         },
       },
       {
-        layer: { en: 'Data Seeding & QA', tr: 'Örnek Veri & Kalite Güvencesi' },
-        objectName: 'ZCL_FLEET_SEED_06 · ZMC_FLEET_06 · ABAP Unit Tests',
+        layer: { en: 'OData V4 UI & Security', tr: 'OData V4 Arayüz & Güvenlik' },
+        objectName: 'ZUI_FLEET_O4_06 · ZME_FLEET_*_06 · DCL ZR_FLEET_VEH_06 · ZAO_FLEET',
         purpose: {
-          en: 'Executable seed data generator, structured T100 message class, and isolated ABAP Unit test coverage.',
-          tr: 'Örnek veri oluşturucu sınıf, yapısal T100 mesaj sınıfı ve izole ABAP Unit test doğrulaması.',
+          en: '3-level Fiori Elements UI (#TEXT_FIRST, field groups, Side Effects) protected by plant-level DCL, instance authorization, and Dynamic Feature Control.',
+          tr: '3 seviyeli Fiori Elements arayüzü (#TEXT_FIRST, field group, Side Effects) ile tesis bazlı DCL, instance yetkilendirme ve Dynamic Feature Control.',
         },
       },
     ],
     engineeringNotes: [
       {
-        title: { en: 'Clean Separation of UI Metadata & Core Semantics', tr: 'UI Metadata ve Çekirdek Veri Ayrımı' },
+        title: {
+          en: 'Active + Draft Early Numbering & Grandchild Root Delegation',
+          tr: 'Aktif + Taslak Early Numbering ve 3. Seviye Kök Delegasyonu',
+        },
         description: {
-          en: 'UI facets, line items, and selection fields are decoupled into Metadata Extensions so the underlying CDS View Entities remain reusable across multiple services.',
-          tr: 'UI facet, sütun ve filtre anotasyonları Metadata Extension nesnelerine taşınarak temel CDS View Entity katmanının farklı servislerde yeniden kullanılabilirliği sağlandı.',
+          en: 'Early Numbering reads the highest sequential key across both active and draft tables to prevent duplicate ID collisions during concurrent editing. Grandchild ZR_FLEET_ITEM_06 links directly to _Vehicle so locking, draft ownership, and authorization delegate cleanly to the root.',
+          tr: 'Early Numbering hem aktif hem draft tablolarındaki en yüksek anahtarı kontrol ederek eşzamanlı taslak çakışmalarını önler. 3. seviye ZR_FLEET_ITEM_06 doğrudan kök _Vehicle varlığına bağlanarak kilit ve yetki delegasyonunu tek merkezde toplar.',
         },
       },
       {
-        title: { en: 'Global vs. Instance Authorization Governance', tr: 'Global ve Instance Yetkilendirme Ayrımı' },
+        title: {
+          en: '3-Level Chained EML Cost Roll-Up & Automatic Vehicle Status Sync',
+          tr: '3 Katmanlı Zincirleme EML Maliyet ve Araç Statü Senkronizasyonu',
+        },
         description: {
-          en: 'Global authorization guards top-level operations (such as creation), while instance authorization inspects individual fleet records before permitting edits or state actions.',
-          tr: 'Global yetkilendirme üst seviye erişimleri (ör. yeni kayıt oluşturma) korurken, instance yetkilendirme her bir araç kaydı özelinde düzenleme ve aksiyon iznini denetler.',
+          en: 'Item changes calculate LineTotal, trigger Order-level TotalCost recalculation via ENTITY Orders BY \\_Items (preventing stale totals on item deletion), and synchronize Vehicle status between MT (In Maintenance) and AV (Available) as orders open or close.',
+          tr: 'Parça satırındaki değişiklik LineTotal tutarını hesaplar, silme senaryolarında dahi tutarlı kalacak şekilde ENTITY Orders BY \\_Items ile üst iş emri TotalCost değerini günceller ve açık iş emri durumuna göre araç statüsünü otomatik MT / AV arasında senkronize eder.',
+        },
+      },
+      {
+        title: {
+          en: 'Clean Core Message Class (ZMC_FLEET_06) & Dynamic Feature Control',
+          tr: 'Clean Core Mesaj Sınıfı (ZMC_FLEET_06) ve Dinamik Özellik Kontrolü',
+        },
+        description: {
+          en: 'Validations (validateMileage, validateDuplicateOrder, validateDates, validatePartCatalog) report structured T100 messages with %state_area and %path for exact Fiori field highlighting, while get_instance_features disables actions on closed (CL) orders and out-of-service (OO) vehicles.',
+          tr: 'Tüm doğrulamalar %state_area ve %path ile ZMC_FLEET_06 mesaj sınıfından alan bazlı hata üretir; get_instance_features ise kapalı (CL) iş emirlerinde ve hizmet dışı (OO) araçlarda ilgili aksiyonları otomatik pasifleştirir.',
         },
       },
     ],
-    codeSnippet: {
-      title: { en: 'Dynamic Feature Control Pattern (Behavior Pool)', tr: 'Dynamic Feature Control Örneği (Behavior Pool)' },
-      language: 'abap',
-      code: `METHOD get_instance_features.
-  READ ENTITIES OF zr_fleet_vehicle IN LOCAL MODE
-    ENTITY Vehicle
-    FIELDS ( Status )
-    WITH CORRESPONDING #( keys )
-    RESULT DATA(lt_vehicles).
-
-  result = VALUE #( FOR ls_veh IN lt_vehicles (
-    %tky    = ls_veh-%tky
-    %update = COND #( WHEN ls_veh-Status = 'RET'
-                      THEN if_abap_behv=>fc-o-disabled
-                      ELSE if_abap_behv=>fc-o-enabled )
-    %delete = COND #( WHEN ls_veh-Status = 'ACT'
-                      THEN if_abap_behv=>fc-o-disabled
-                      ELSE if_abap_behv=>fc-o-enabled )
-  ) ).
-ENDMETHOD.`,
-    },
   },
   {
     id: 'equipment-portal',
