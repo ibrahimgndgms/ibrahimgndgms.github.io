@@ -31,6 +31,12 @@ export interface BlueprintItem {
   badge?: string;
 }
 
+export interface ProjectDemoVideo {
+  src: string;
+  poster?: string;
+  caption: LocalizedText;
+}
+
 export interface ProjectCaseStudy {
   id: string;
   category: ProjectCategory;
@@ -49,6 +55,7 @@ export interface ProjectCaseStudy {
   highlights: LocalizedText[];
   tags: string[];
   architectureFlow: ArchNode[];
+  demoVideo?: ProjectDemoVideo;
   screenshots: ProjectScreenshot[];
   blueprintTitle?: LocalizedText;
   blueprintSubtitle?: LocalizedText;

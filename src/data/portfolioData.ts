@@ -576,6 +576,14 @@ action ( features : instance, authorization : update )
         layer: 'service',
       },
     ],
+    demoVideo: {
+      src: './videos/fleet-demo.mp4',
+      poster: './screenshots/fleet-management/01-vehicles-list-report.png',
+      caption: {
+        en: 'End-to-end Fiori Elements walkthrough: 3-level Vehicle → Maintenance Order → Spare Parts navigation, Draft validation, and Complete Order popup.',
+        tr: 'Uçtan uca Fiori Elements demo kaydı: 3 seviyeli Araç → Bakım İş Emri → Yedek Parça akışı, Draft doğrulaması ve İş Emrini Tamamla diyaloğu.',
+      },
+    },
     screenshots: [
       {
         src: './screenshots/fleet-management/01-vehicles-list-report.png',
