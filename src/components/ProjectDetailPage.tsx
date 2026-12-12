@@ -53,6 +53,16 @@ export function ProjectDetailPage({
   const hasShots = project.screenshots.length > 0;
   const activeShot = hasShots ? project.screenshots[selectedShot] ?? project.screenshots[0] : null;
 
+  const goPrevShot = () => {
+    if (!hasShots) return;
+    setSelectedShot((prev) => (prev - 1 + project.screenshots.length) % project.screenshots.length);
+  };
+
+  const goNextShot = () => {
+    if (!hasShots) return;
+    setSelectedShot((prev) => (prev + 1) % project.screenshots.length);
+  };
+
   const handleCopyCode = async () => {
     if (!project.codeSnippet) return;
     try {
@@ -66,8 +76,8 @@ export function ProjectDetailPage({
 
   return (
     <article className="min-h-screen bg-white pb-20 pt-8 sm:pt-12 dark:bg-[#0C0E12]">
+      {/* Editorial Header (max-w-4xl) */}
       <div className="mx-auto max-w-4xl px-5 sm:px-8">
-        {/* Back Breadcrumb */}
         <button
           type="button"
           onClick={onBack}
@@ -77,7 +87,6 @@ export function ProjectDetailPage({
           <span>{lang === 'en' ? 'Personal Projects' : 'Kişisel Projelerim'}</span>
         </button>
 
-        {/* Clean Editorial Header */}
         <header className="mt-7 border-b border-neutral-200 pb-8 dark:border-neutral-800">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-neutral-500 dark:text-neutral-400">
             <span className="font-medium text-[#0070F2] dark:text-[#4DA3FF]">
@@ -115,22 +124,37 @@ export function ProjectDetailPage({
             </span>
           </div>
         </header>
+      </div>
 
-        {/* Single Clean Interactive Screen Showcase (Zero Duplication) */}
-        {hasShots && activeShot && (
-          <section className="mt-10">
-            <div className="overflow-hidden rounded-xl border border-neutral-200 bg-[#F8F9FA] dark:border-neutral-800 dark:bg-[#11141B]">
-              {/* Main Active Screenshot */}
-              <div className="relative flex items-center justify-center p-3 sm:p-4">
+      {/* Wide, Fixed-Dimension Interactive Screen Showcase (max-w-6xl with Side Arrows) */}
+      {hasShots && activeShot && (
+        <section className="mx-auto mt-10 max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-3 sm:gap-4">
+            {/* Left Side Arrow */}
+            {project.screenshots.length > 1 && (
+              <button
+                type="button"
+                onClick={goPrevShot}
+                className="hidden h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-700 shadow-xs transition-colors hover:border-[#0070F2] hover:text-[#0070F2] sm:flex dark:border-neutral-800 dark:bg-[#11141B] dark:text-neutral-300 dark:hover:border-[#4DA3FF] dark:hover:text-[#4DA3FF]"
+                aria-label={lang === 'en' ? 'Previous screen' : 'Önceki ekran'}
+              >
+                <ChevronLeft className="h-5 w-5" />
+              </button>
+            )}
+
+            {/* Fixed-Size Framed Viewer Card */}
+            <div className="min-w-0 flex-1 overflow-hidden rounded-xl border border-neutral-200 bg-[#F8F9FA] dark:border-neutral-800 dark:bg-[#11141B]">
+              {/* Strictly Fixed-Height Image Stage (Zero Layout Jump) */}
+              <div className="relative h-[260px] w-full p-3 sm:h-[420px] sm:p-4 lg:h-[520px]">
                 <button
                   type="button"
                   onClick={() => onOpenLightbox(project.screenshots, selectedShot)}
-                  className="group relative block w-full cursor-zoom-in overflow-hidden rounded-lg border border-neutral-200/80 bg-white focus:outline-none dark:border-neutral-800"
+                  className="group relative flex h-full w-full cursor-zoom-in items-center justify-center overflow-hidden rounded-lg border border-neutral-200/80 bg-white p-2 focus:outline-none dark:border-neutral-800"
                 >
                   <img
                     src={activeShot.src}
                     alt={activeShot.caption[lang]}
-                    className="max-h-[460px] w-full object-contain"
+                    className="max-h-full max-w-full object-contain"
                   />
                   <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-md border border-neutral-200 bg-white/95 px-3 py-1.5 text-xs font-medium text-neutral-700 shadow-xs transition-colors group-hover:text-[#0070F2] dark:border-neutral-700 dark:bg-neutral-900/95 dark:text-neutral-200">
                     <Expand className="h-3.5 w-3.5" />
@@ -139,56 +163,49 @@ export function ProjectDetailPage({
                 </button>
               </div>
 
-              {/* Caption + Screen Navigation Bar */}
-              <div className="border-t border-neutral-200 bg-white px-5 py-4 dark:border-neutral-800 dark:bg-[#11141B]">
-                <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-                  <div className="min-w-0">
-                    <div className="font-mono text-xs font-semibold text-[#0070F2] dark:text-[#4DA3FF]">
+              {/* Fixed-Min-Height Caption & Thumbnail Strip */}
+              <div className="border-t border-neutral-200 bg-white px-5 py-4 sm:px-6 dark:border-neutral-800 dark:bg-[#11141B]">
+                <div className="min-h-[68px]">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="font-mono text-xs font-semibold text-[#0070F2] dark:text-[#4DA3FF]">
                       {activeShot.tag}
-                    </div>
-                    <p className="mt-1 text-[15px] leading-relaxed text-neutral-700 dark:text-neutral-300">
-                      {activeShot.caption[lang]}
-                    </p>
+                    </span>
+                    {/* Mobile-only side arrows */}
+                    {project.screenshots.length > 1 && (
+                      <div className="flex items-center gap-1.5 sm:hidden">
+                        <button
+                          type="button"
+                          onClick={goPrevShot}
+                          className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-700 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-300"
+                          aria-label={lang === 'en' ? 'Previous screen' : 'Önceki ekran'}
+                        >
+                          <ChevronLeft className="h-4 w-4" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={goNextShot}
+                          className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-700 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-300"
+                          aria-label={lang === 'en' ? 'Next screen' : 'Sonraki ekran'}
+                        >
+                          <ChevronRight className="h-4 w-4" />
+                        </button>
+                      </div>
+                    )}
                   </div>
-
-                  {project.screenshots.length > 1 && (
-                    <div className="flex shrink-0 items-center gap-2 self-end sm:self-center">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setSelectedShot(
-                            (selectedShot - 1 + project.screenshots.length) %
-                              project.screenshots.length
-                          )
-                        }
-                        className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-neutral-200 bg-white text-neutral-700 transition-colors hover:border-[#0070F2] hover:text-[#0070F2] dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-300"
-                        aria-label={lang === 'en' ? 'Previous screen' : 'Önceki ekran'}
-                      >
-                        <ChevronLeft className="h-4 w-4" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setSelectedShot((selectedShot + 1) % project.screenshots.length)
-                        }
-                        className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-neutral-200 bg-white text-neutral-700 transition-colors hover:border-[#0070F2] hover:text-[#0070F2] dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-300"
-                        aria-label={lang === 'en' ? 'Next screen' : 'Sonraki ekran'}
-                      >
-                        <ChevronRight className="h-4 w-4" />
-                      </button>
-                    </div>
-                  )}
+                  <p className="mt-1 line-clamp-2 text-[15px] leading-relaxed text-neutral-700 dark:text-neutral-300">
+                    {activeShot.caption[lang]}
+                  </p>
                 </div>
 
-                {/* Clean Selectable Thumbnail Strip */}
+                {/* Clean Thumbnail Switcher Strip */}
                 {project.screenshots.length > 1 && (
-                  <div className="mt-4 flex gap-2.5 overflow-x-auto pb-1">
+                  <div className="no-scrollbar mt-3 flex gap-2.5 overflow-x-auto pb-1">
                     {project.screenshots.map((shot, idx) => (
                       <button
                         key={shot.src}
                         type="button"
                         onClick={() => setSelectedShot(idx)}
-                        className={`group/thumb relative h-16 w-28 shrink-0 cursor-pointer overflow-hidden rounded-md border bg-[#F8F9FA] p-1 transition-all ${
+                        className={`relative h-16 w-28 shrink-0 cursor-pointer overflow-hidden rounded-md border bg-[#F8F9FA] p-1 transition-all ${
                           idx === selectedShot
                             ? 'border-[#0070F2] ring-2 ring-[#0070F2]/20'
                             : 'border-neutral-200 opacity-70 hover:opacity-100 dark:border-neutral-800 dark:bg-neutral-900'
@@ -207,9 +224,24 @@ export function ProjectDetailPage({
                 )}
               </div>
             </div>
-          </section>
-        )}
 
+            {/* Right Side Arrow */}
+            {project.screenshots.length > 1 && (
+              <button
+                type="button"
+                onClick={goNextShot}
+                className="hidden h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-700 shadow-xs transition-colors hover:border-[#0070F2] hover:text-[#0070F2] sm:flex dark:border-neutral-800 dark:bg-[#11141B] dark:text-neutral-300 dark:hover:border-[#4DA3FF] dark:hover:text-[#4DA3FF]"
+                aria-label={lang === 'en' ? 'Next screen' : 'Sonraki ekran'}
+              >
+                <ChevronRight className="h-5 w-5" />
+              </button>
+            )}
+          </div>
+        </section>
+      )}
+
+      {/* Editorial Body Sections (max-w-4xl) */}
+      <div className="mx-auto max-w-4xl px-5 sm:px-8">
         {/* Overview: Problem & Architectural Solution */}
         <section className="mt-12 border-t border-neutral-200 pt-9 dark:border-neutral-800">
           <h2 className="text-xl font-semibold text-neutral-950 dark:text-white">
