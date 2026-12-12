@@ -1,13 +1,14 @@
-import { ArrowDownRight, Download, Github, Linkedin } from 'lucide-react';
+import { ArrowDownRight, FileText, Github, Linkedin } from 'lucide-react';
 import { PROFILE, UI_COPY } from '../data/portfolioData';
 import type { Language } from '../types/portfolio';
 
 interface HeroProps {
   lang: Language;
   onExploreProjects: () => void;
+  onOpenCvPreview: () => void;
 }
 
-export function Hero({ lang, onExploreProjects }: HeroProps) {
+export function Hero({ lang, onExploreProjects, onOpenCvPreview }: HeroProps) {
   const copy = UI_COPY[lang].hero;
 
   return (
@@ -35,14 +36,14 @@ export function Hero({ lang, onExploreProjects }: HeroProps) {
             <ArrowDownRight className="h-4 w-4" />
           </button>
 
-          <a
-            href={PROFILE.cvPdfPath}
-            download={PROFILE.cvFileName}
-            className="inline-flex items-center gap-2 rounded-lg border border-neutral-300 bg-white px-5 py-3 text-[15px] font-medium text-neutral-800 transition-colors hover:border-neutral-400 hover:bg-neutral-50 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-neutral-600"
+          <button
+            type="button"
+            onClick={onOpenCvPreview}
+            className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-neutral-300 bg-white px-5 py-3 text-[15px] font-medium text-neutral-800 transition-colors hover:border-neutral-400 hover:bg-neutral-50 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-neutral-600 dark:hover:bg-neutral-800"
           >
-            <Download className="h-4 w-4 text-neutral-500 dark:text-neutral-400" />
+            <FileText className="h-4 w-4 text-neutral-500 dark:text-neutral-400" />
             <span>{copy.ctaCv}</span>
-          </a>
+          </button>
 
           <div className="inline-flex items-center rounded-lg border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-900">
             <a

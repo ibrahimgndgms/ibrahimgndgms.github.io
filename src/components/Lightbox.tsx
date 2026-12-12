@@ -41,7 +41,7 @@ export function Lightbox({
       className="fixed inset-0 z-[70] flex items-center justify-center bg-black/80 p-4 backdrop-blur-xs sm:p-6"
       role="dialog"
       aria-modal="true"
-      aria-label={current.tag}
+      aria-label={current.tag[lang]}
       onClick={onClose}
     >
       <div
@@ -51,7 +51,7 @@ export function Lightbox({
         <div className="flex items-center justify-between border-b border-neutral-200 px-5 py-3.5 dark:border-neutral-800">
           <div className="flex items-center gap-3">
             <span className="font-mono text-sm font-semibold text-neutral-900 dark:text-white">
-              {current.tag}
+              {current.tag[lang]}
             </span>
             <span className="font-mono text-sm text-neutral-400">
               {activeIndex + 1} / {screenshots.length}
@@ -61,7 +61,7 @@ export function Lightbox({
             type="button"
             onClick={onClose}
             className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-md border border-neutral-200 text-neutral-600 transition-colors hover:bg-neutral-100 hover:text-neutral-950 dark:border-neutral-700 dark:text-neutral-300 dark:hover:bg-neutral-800"
-            aria-label="Close fullscreen preview"
+            aria-label={lang === 'en' ? 'Close fullscreen preview' : 'Tam ekran önizlemeyi kapat'}
           >
             <X className="h-4 w-4" />
           </button>
@@ -82,7 +82,7 @@ export function Lightbox({
                   onChangeIndex((activeIndex - 1 + screenshots.length) % screenshots.length)
                 }
                 className="absolute left-4 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-800 shadow-sm transition-colors hover:border-[#0070F2] hover:text-[#0070F2] dark:border-neutral-700 dark:bg-neutral-900 dark:text-white"
-                aria-label="Previous screenshot"
+                aria-label={lang === 'en' ? 'Previous screenshot' : 'Önceki görsel'}
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
@@ -90,7 +90,7 @@ export function Lightbox({
                 type="button"
                 onClick={() => onChangeIndex((activeIndex + 1) % screenshots.length)}
                 className="absolute right-4 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-800 shadow-sm transition-colors hover:border-[#0070F2] hover:text-[#0070F2] dark:border-neutral-700 dark:bg-neutral-900 dark:text-white"
-                aria-label="Next screenshot"
+                aria-label={lang === 'en' ? 'Next screenshot' : 'Sonraki görsel'}
               >
                 <ChevronRight className="h-5 w-5" />
               </button>

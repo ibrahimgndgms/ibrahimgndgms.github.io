@@ -1,13 +1,14 @@
 import { useState } from 'react';
-import { ArrowUp, Check, Copy, Download, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowUp, Check, Copy, FileText, Github, Linkedin, Mail } from 'lucide-react';
 import { PROFILE, UI_COPY } from '../data/portfolioData';
 import type { Language } from '../types/portfolio';
 
 interface ContactFooterProps {
   lang: Language;
+  onOpenCvPreview: () => void;
 }
 
-export function ContactFooter({ lang }: ContactFooterProps) {
+export function ContactFooter({ lang, onOpenCvPreview }: ContactFooterProps) {
   const [copied, setCopied] = useState(false);
   const copy = UI_COPY[lang].contact;
   const footer = UI_COPY[lang].footer;
@@ -29,7 +30,7 @@ export function ContactFooter({ lang }: ContactFooterProps) {
     >
       <div className="mx-auto max-w-5xl px-5 py-16 sm:px-8 sm:py-20">
         <div className="grid gap-8 md:grid-cols-12 md:items-end">
-          <div className="md:col-span-7">
+          <div className="md:col-span-8">
             <h2 className="text-2xl font-bold tracking-tight text-neutral-950 sm:text-3xl dark:text-white">
               {copy.eyebrow}
             </h2>
@@ -49,7 +50,7 @@ export function ContactFooter({ lang }: ContactFooterProps) {
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-neutral-300 bg-white px-4 py-3 text-[15px] font-medium text-neutral-700 transition-colors hover:border-neutral-400 hover:bg-neutral-50 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-neutral-300 bg-white px-4 py-3 text-[15px] font-medium text-neutral-700 transition-colors hover:border-neutral-400 hover:bg-neutral-50 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-neutral-600 dark:hover:bg-neutral-800"
               >
                 {copied ? (
                   <>
@@ -64,19 +65,18 @@ export function ContactFooter({ lang }: ContactFooterProps) {
                 )}
               </button>
 
-              <a
-                href={PROFILE.cvPdfPath}
-                download={PROFILE.cvFileName}
-                className="inline-flex items-center gap-2 rounded-lg border border-neutral-200 bg-white px-4 py-3 text-[15px] font-medium text-neutral-700 transition-colors hover:border-neutral-300 hover:text-[#0070F2] dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300"
+              <button
+                type="button"
+                onClick={onOpenCvPreview}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-neutral-200 bg-white px-4 py-3 text-[15px] font-medium text-neutral-700 transition-colors hover:border-neutral-300 hover:text-[#0070F2] dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:border-neutral-600 dark:hover:bg-neutral-800"
               >
-                <Download className="h-4 w-4 text-neutral-400" />
+                <FileText className="h-4 w-4 text-neutral-400" />
                 <span>{copy.downloadCv}</span>
-              </a>
+              </button>
             </div>
           </div>
 
-          <div className="space-y-2 text-sm text-neutral-600 md:col-span-5 md:text-right dark:text-neutral-400">
-            <div className="font-mono text-sm">{PROFILE.phone}</div>
+          <div className="space-y-2 text-sm text-neutral-600 md:col-span-4 md:text-right dark:text-neutral-400">
             <div className="text-sm">{PROFILE.location[lang]}</div>
             <div className="flex items-center gap-5 pt-2 md:justify-end">
               <a

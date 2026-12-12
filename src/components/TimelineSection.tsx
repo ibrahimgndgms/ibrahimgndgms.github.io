@@ -49,9 +49,9 @@ export function TimelineSection({ lang }: TimelineSectionProps) {
                   ))}
                 </ul>
 
-                {entry.tags && entry.tags.length > 0 && (
+                {entry.tags && entry.tags[lang].length > 0 && (
                   <p className="mt-3.5 font-mono text-xs text-neutral-400 dark:text-neutral-500">
-                    {entry.tags.join(' · ')}
+                    {entry.tags[lang].join(' · ')}
                   </p>
                 )}
               </div>

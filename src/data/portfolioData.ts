@@ -15,7 +15,6 @@ export const PROFILE = {
     tr: 'SAP ABAP & Cloud Developer',
   },
   email: 'ibrahimgndgms06@gmail.com',
-  phone: '+90 551 106 7655',
   location: {
     en: 'Balıkesir / Ankara, Türkiye',
     tr: 'Balıkesir / Ankara, Türkiye',
@@ -101,7 +100,6 @@ export const UI_COPY: Record<
       sendEmail: string;
       downloadCv: string;
       locationLabel: string;
-      phoneLabel: string;
     };
     footer: {
       tagline: string;
@@ -120,9 +118,9 @@ export const UI_COPY: Record<
     hero: {
       eyebrow: 'SAP BTP ABAP Cloud · S/4HANA · Clean Core',
       valueProp:
-        'I engineer end-to-end enterprise solutions spanning Classic ABAP, modern ABAP Cloud (RAP, CDS, BTP) architectures, and live production system integrations. Driven by Clean Core extensibility, instance-based authorization, and automated ABAP Unit & ATC quality disciplines.',
+        '4th-year Computer Engineering student building end-to-end SAP solutions across Classic ABAP, modern ABAP Cloud (Managed RAP, CDS, BTP), and live production integrations. Focused on Clean Core extensibility, role- and instance-based authorization, and automated ABAP Unit & ATC quality assurance.',
       ctaProjects: 'Explore Projects',
-      ctaCv: 'Download CV (PDF)',
+      ctaCv: 'CV (PDF)',
       landscapeTitle: 'Engineering Snapshot',
       landscapeStatus: 'Clean Core Verified',
       availability: 'Open to SAP ABAP / BTP RAP roles & enterprise collaborations',
@@ -186,7 +184,7 @@ export const UI_COPY: Record<
       languagesTitle: 'Languages',
       languages: [
         { name: 'Turkish', level: 'Native' },
-        { name: 'English', level: 'Professional Working (100% English B.Sc.)' },
+        { name: 'English', level: 'Professional Working Proficiency' },
       ],
     },
     contact: {
@@ -197,9 +195,8 @@ export const UI_COPY: Record<
       copyEmail: 'Copy Email',
       copied: 'Copied to clipboard',
       sendEmail: 'Send Email',
-      downloadCv: 'Download CV (PDF)',
+      downloadCv: 'Preview CV (PDF)',
       locationLabel: 'Location',
-      phoneLabel: 'Phone',
     },
     footer: {
       tagline: 'SAP ABAP & Cloud Engineering Portfolio · Built with Fiori Horizon clarity',
@@ -217,9 +214,9 @@ export const UI_COPY: Record<
     hero: {
       eyebrow: 'SAP BTP ABAP Cloud · S/4HANA · Clean Core',
       valueProp:
-        "Classic ABAP'tan modern ABAP Cloud (RAP, CDS, BTP) mimarilerine ve canlı sistem entegrasyonlarına kadar uçtan uca kurumsal çözümler geliştiriyorum. Clean Core standartları, rol/instance bazlı yetkilendirme ve otomatik birim test (ABAP Unit / ATC) disiplinleriyle ölçeklenebilir ERP sistemleri inşa ediyorum.",
+        "Bilgisayar Mühendisliği 4. sınıf öğrencisi olarak Classic ABAP'tan modern ABAP Cloud (Managed RAP, CDS, BTP) mimarilerine ve canlı sistem entegrasyonlarına kadar uçtan uca SAP çözümleri geliştiriyorum. Clean Core standartları, rol/instance bazlı yetkilendirme ve otomatik ABAP Unit / ATC test disiplinleriyle çalışıyorum.",
       ctaProjects: 'Projeleri İncele',
-      ctaCv: 'CV İndir (PDF)',
+      ctaCv: 'CV (PDF)',
       landscapeTitle: 'Mühendislik Özeti',
       landscapeStatus: 'Clean Core Doğrulamalı',
       availability: 'SAP ABAP / BTP RAP pozisyonları ve kurumsal projeler için ulaşılabilir',
@@ -283,7 +280,7 @@ export const UI_COPY: Record<
       languagesTitle: 'Diller',
       languages: [
         { name: 'Türkçe', level: 'Anadil' },
-        { name: 'İngilizce', level: 'İyi / Profesyonel (%100 İngilizce Lisans)' },
+        { name: 'İngilizce', level: 'Profesyonel Çalışma Düzeyi' },
       ],
     },
     contact: {
@@ -294,9 +291,8 @@ export const UI_COPY: Record<
       copyEmail: 'E-postayı Kopyala',
       copied: 'Panoya kopyalandı',
       sendEmail: 'E-posta Gönder',
-      downloadCv: 'CV İndir (PDF)',
+      downloadCv: 'CV Önizle (PDF)',
       locationLabel: 'Konum',
-      phoneLabel: 'Telefon',
     },
     footer: {
       tagline: 'SAP ABAP & Cloud Mühendislik Portfolyosu · SAP Fiori Horizon tasarım diliyle',
@@ -315,7 +311,7 @@ export const CASE_STUDIES: ProjectCaseStudy[] = [
     date: { en: 'Nov 2026', tr: 'Kas 2026' },
     title: {
       en: 'Quality Inspection & Defect Management System',
-      tr: 'Quality Inspection & Defect Management System',
+      tr: 'Kalite Muayene & Kusur Yönetim Sistemi',
     },
     subtitle: {
       en: 'Managed RAP (strict 2, Draft), OData V4, Fiori Elements & Isolated ABAP Unit Tests',
@@ -382,7 +378,7 @@ export const CASE_STUDIES: ProjectCaseStudy[] = [
     screenshots: [
       {
         src: './screenshots/quality-inspection/01-fiori-list-report.png',
-        tag: 'Fiori List Report',
+        tag: { en: 'Fiori List Report', tr: 'Fiori List Report Ekranı' },
         caption: {
           en: 'Fiori Elements List Report with filter bar, virtual StatusCriticality badges (AP / RJ / NW), and aggregated Total Risk Score.',
           tr: 'Filtre çubuğu, sanal StatusCriticality renkli rozetleri (AP / RJ / NW) ve toplam risk skorunu gösteren Fiori Elements List Report.',
@@ -390,7 +386,7 @@ export const CASE_STUDIES: ProjectCaseStudy[] = [
       },
       {
         src: './screenshots/quality-inspection/02-object-page-defects.png',
-        tag: 'Object Page & Feature Control',
+        tag: { en: 'Object Page & Feature Control', tr: 'Object Page & Dinamik Özellik Kontrolü' },
         caption: {
           en: 'Object Page displaying 0..* Defect Items composition with Dynamic Feature Control disabling actions on finalized (RJ) inspections.',
           tr: '0..* kusur kalemlerini gösteren Object Page; Dynamic Feature Control ile reddedilmiş (RJ) kayıtta aksiyon butonları otomatik pasifleştirilmiş.',
@@ -398,7 +394,7 @@ export const CASE_STUDIES: ProjectCaseStudy[] = [
       },
       {
         src: './screenshots/quality-inspection/03-reject-reason-popup.png',
-        tag: 'Abstract Entity Popup',
+        tag: { en: 'Abstract Entity Popup', tr: 'Abstract Entity Reddetme Diyaloğu' },
         caption: {
           en: 'Parameterized RejectBatch action driven by ZA_REJECT_REASON_06 Abstract Entity, capturing operator reason before setting RJ status.',
           tr: 'ZA_REJECT_REASON_06 Abstract Entity parametresiyle tetiklenen Reddetme Gerekçesi popup dialog penceresi.',
@@ -406,7 +402,7 @@ export const CASE_STUDIES: ProjectCaseStudy[] = [
       },
       {
         src: './screenshots/quality-inspection/04-plant-value-help.png',
-        tag: 'Value Help + Validation',
+        tag: { en: 'Value Help + Validation', tr: 'Üretim Yeri F4 Value Help & Doğrulama' },
         caption: {
           en: 'F4 Plant Value Help (ZI_PLANT_VH) configured with useForValidation: true to automatically reject invalid plant entries.',
           tr: 'useForValidation: true ile geçersiz girişleri RAP katmanında otomatik engelleyen F4 Üretim Yeri (Plant) Value Help ekranı.',
@@ -414,7 +410,7 @@ export const CASE_STUDIES: ProjectCaseStudy[] = [
       },
       {
         src: './screenshots/quality-inspection/05-atc-clean-core.png',
-        tag: 'ATC Clean Core (0/0)',
+        tag: { en: 'ATC Clean Core (0/0)', tr: 'ATC Clean Core Taraması (0/0)' },
         caption: {
           en: 'Eclipse ADT ABAP Test Cockpit scan under ABAP_CLOUD_DEVELOPMENT_DEFAULT variant: 0 Errors and 0 Warnings.',
           tr: 'Eclipse ADT üzerinde ABAP_CLOUD_DEVELOPMENT_DEFAULT varyantı ile alınan 0 Error, 0 Warning ATC Clean Core sonucu.',
@@ -512,7 +508,7 @@ action ( features : instance, authorization : update )
     date: { en: '2026', tr: '2026' },
     title: {
       en: 'Fleet Management System',
-      tr: 'Fleet Management System',
+      tr: 'Filo Yönetim Sistemi',
     },
     subtitle: {
       en: 'Managed RAP (strict 2, Draft), CDS View Entities, Dynamic Feature Control & Instance/Global Auth',
@@ -710,7 +706,6 @@ ENDMETHOD.`,
       tr: 'SEGW OData V2 ve Master-Detail SAPUI5 ile harf duyarsız canlı arama ve tek tıkla MERGE ekipman durum yönetimi.',
     },
     systemObject: 'zequip · ZIGT_EQUIP · EquipmentSetSet',
-    githubUrl: 'https://github.com/ibrahimgndgms',
     challenge: {
       en: 'Shop-floor teams needed a responsive web portal to monitor industrial equipment statuses (Active, Under Maintenance, Faulty), locate machinery instantly across locations, and update status records back to SAP without opening SAP GUI.',
       tr: 'Saha ekiplerinin endüstriyel ekipman durumlarını (Aktif, Bakımda, Arızalı) SAP GUI kullanmadan tek bir Fiori portalından izlemesi, lokasyon/ekipman adına göre anlık araması ve tek tıkla SAP veritabanını güncellemesi hedeflendi.',
@@ -759,7 +754,7 @@ ENDMETHOD.`,
     screenshots: [
       {
         src: './screenshots/equipment-portal/01-equipment-list.png',
-        tag: 'Master List',
+        tag: { en: 'Master List', tr: 'Ekipman Listesi' },
         caption: {
           en: 'Equipment Management Portal main screen listing industrial assets, locations, and semantic status badges (Active / Maintenance / Faulty).',
           tr: 'Endüstriyel ekipmanları, lokasyonları ve renkli durum rozetlerini (Aktif / Bakımda / Arızalı) listeleyen ana ekran.',
@@ -767,7 +762,7 @@ ENDMETHOD.`,
       },
       {
         src: './screenshots/equipment-portal/02-live-search.png',
-        tag: 'Live Search',
+        tag: { en: 'Live Search', tr: 'Canlı Arama' },
         caption: {
           en: 'Instant case-insensitive live filtering via SAPUI5 liveChange event ("YAZ" instantly resolves "YAZICI").',
           tr: 'liveChange olayı ve caseSensitive: false ayarıyla anlık harf duyarsız arama ("YAZ" → "YAZICI").',
@@ -775,7 +770,7 @@ ENDMETHOD.`,
       },
       {
         src: './screenshots/equipment-portal/03-equipment-detail-actions.png',
-        tag: 'Detail & MERGE Actions',
+        tag: { en: 'Detail & MERGE Actions', tr: 'Detay & OData MERGE Aksiyonları' },
         caption: {
           en: 'Equipment Detail view with one-click footer action buttons triggering OData MERGE updates (Report Fault / Maintenance / Activate).',
           tr: 'Tek tıkla OData MERGE isteği gönderen ekipman detay sayfası (Arıza Bildir / Bakıma Al / Aktif Et).',
@@ -783,7 +778,7 @@ ENDMETHOD.`,
       },
       {
         src: './screenshots/equipment-portal/04-create-equipment-dialog.png',
-        tag: 'Create Dialog',
+        tag: { en: 'Create Dialog', tr: 'Yeni Ekipman Diyaloğu' },
         caption: {
           en: 'Modal creation dialog validating required Equipment ID, Name, Location, and initial operational status via OData CREATE.',
           tr: 'Zorunlu alan doğrulamalı ve OData CREATE entegrasyonlu Yeni Ekipman Ekle penceresi.',
@@ -791,7 +786,7 @@ ENDMETHOD.`,
       },
       {
         src: './screenshots/equipment-portal/05-se16n-db-verification.png',
-        tag: 'SE16N DB Verification',
+        tag: { en: 'SE16N DB Verification', tr: 'SE16N Veritabanı Doğrulaması' },
         caption: {
           en: 'Direct SAP backend verification in SE16N confirming persisted records and status codes inside ZIGT_EQUIP.',
           tr: 'SAPUI5 üzerinden yapılan değişikliklerin ZIGT_EQUIP tablosuna kalıcı yansıdığını gösteren SE16N doğrulaması.',
@@ -935,7 +930,7 @@ ENDMETHOD.`,
     screenshots: [
       {
         src: './screenshots/job-cockpit/01-dynpro-101-dashboard.png',
-        tag: 'Dynpro 101 · KPI Cockpit',
+        tag: { en: 'Dynpro 101 · KPI Cockpit', tr: 'Dynpro 101 · Ana KPI Kokpiti' },
         caption: {
           en: 'Main KPI Cockpit (Dynpro 101) computing real-time counts for Total, New, Ongoing, Completed, Critical, and Delayed jobs via ZIGCL_JOP_ANALYTICS.',
           tr: 'ZIGCL_JOP_ANALYTICS ile Toplam, Yeni, Devam Eden, Tamamlanan, Kritik ve Geciken iş KPI sayaçlarını sunan Ana Kokpit (Dynpro 101).',
@@ -943,7 +938,7 @@ ENDMETHOD.`,
       },
       {
         src: './screenshots/job-cockpit/03-dynpro-103-container-alv.png',
-        tag: 'Dynpro 103 · Container ALV',
+        tag: { en: 'Dynpro 103 · Container ALV', tr: 'Dynpro 103 · Container ALV Listesi' },
         caption: {
           en: 'Filterable Container ALV job list (Dynpro 103) with custom toolbar actions for detail navigation and role-protected deletion.',
           tr: 'Filtrelenebilir Container ALV iş listesi (Dynpro 103) ve detay/yetki korumalı silme butonları.',
@@ -951,7 +946,7 @@ ENDMETHOD.`,
       },
       {
         src: './screenshots/job-cockpit/02-dynpro-102-create-job.png',
-        tag: 'Dynpro 102 · Create Job',
+        tag: { en: 'Dynpro 102 · Create Job', tr: 'Dynpro 102 · Yeni İş Oluşturma' },
         caption: {
           en: 'Job Creation screen with SNRO automatic numbering (NUMBER_GET_NEXT) and active-only personnel Search Help (ZIG_SH_PERSONEL).',
           tr: 'SNRO otomatik numara üretimi ve yalnızca aktif personelleri getiren Search Help (ZIG_SH_PERSONEL) içeren Yeni İş Oluşturma ekranı.',
@@ -959,7 +954,7 @@ ENDMETHOD.`,
       },
       {
         src: './screenshots/job-cockpit/04-dynpro-109-job-detail.png',
-        tag: 'Dynpro 109 · Detail & Edit',
+        tag: { en: 'Dynpro 109 · Detail & Edit', tr: 'Dynpro 109 · İş Detay & Düzenleme' },
         caption: {
           en: 'Job Detail & Edit screen (Dynpro 109) managing database-level ENQUEUE locking and field-level edit permissions.',
           tr: 'Veritabanı seviyesinde kilit yönetimi ve alan bazlı düzenleme kurallarını işleten İş Detay & Düzenleme ekranı (Dynpro 109).',
@@ -967,7 +962,7 @@ ENDMETHOD.`,
       },
       {
         src: './screenshots/job-cockpit/07-lock-object-enqueue.png',
-        tag: 'Lock Object Test',
+        tag: { en: 'Lock Object Test', tr: 'Kilit Nesnesi (ENQUEUE) Testi' },
         caption: {
           en: 'ENQUEUE_EZ_ZIGT_JOBS concurrency test: alerts second user that record 10042 is locked by XIGDOGMUS and enforces read-only mode.',
           tr: 'ENQUEUE_EZ_ZIGT_JOBS eşzamanlılık testi: başka kullanıcı kaydı düzenlerken sistem uyarı vererek yalnızca görüntüleme moduna geçirir.',
@@ -975,7 +970,7 @@ ENDMETHOD.`,
       },
       {
         src: './screenshots/job-cockpit/06-auth-status-only-edit.png',
-        tag: 'Role Auth (PBO)',
+        tag: { en: 'Role Auth (PBO)', tr: 'Rol Bazlı Yetkilendirme (PBO)' },
         caption: {
           en: 'Granular ZIG_J_AUTH enforcement: regular assigned users can only update Job Status while header/date fields remain locked.',
           tr: 'ZIG_J_AUTH rol ayrımı: standart kullanıcı kendisine atanan işin yalnızca durum alanını güncelleyebilir.',
@@ -983,7 +978,7 @@ ENDMETHOD.`,
       },
       {
         src: './screenshots/job-cockpit/08-auth-delete-block.png',
-        tag: 'Unauthorized Delete Block',
+        tag: { en: 'Unauthorized Delete Block', tr: 'Yetkisiz Silme Engeli (PAI)' },
         caption: {
           en: 'PAI AUTHORITY-CHECK validation blocking normal users from deleting jobs assigned to other personnel.',
           tr: 'PAI AUTHORITY-CHECK doğrulaması ile normal kullanıcının başkasına ait iş kaydını silmesinin engellenmesi.',
@@ -991,7 +986,7 @@ ENDMETHOD.`,
       },
       {
         src: './screenshots/job-cockpit/11-validation-status-rule.png',
-        tag: 'Business Rule Check',
+        tag: { en: 'Business Rule Check', tr: 'Durum Geçiş İş Kuralı Kontrolü' },
         caption: {
           en: 'Workflow integrity rule preventing direct transition from "New" status to "Completed" without passing through "Ongoing".',
           tr: 'İş kuralı doğrulaması: "Yeni" durumundaki işin doğrudan "Tamamlandı" durumuna çekilmesini engelleyen kontrol.',
@@ -1138,7 +1133,7 @@ ENDMETHOD.`,
     screenshots: [
       {
         src: './screenshots/tcmb-rates/01-container-alv-trends.jpg',
-        tag: 'Container ALV & Trend Icons',
+        tag: { en: 'Container ALV & Trend Icons', tr: 'Container ALV & Trend İkonları' },
         caption: {
           en: 'Container ALV displaying live TCMB XML rates (DEC 8,4), green/red ICON_D daily movement arrows, and custom actions (Save DB, Excel, Mail, Adobe/SmartForm).',
           tr: 'Canlı TCMB XML kurlarını (DEC 8,4), yeşil/kırmızı ICON_D günlük değişim oklarını ve özel aksiyon butonlarını (DB Kayıt, Excel, Mail, AdobeForm, SmartForm) sunan Container ALV.',
@@ -1146,7 +1141,7 @@ ENDMETHOD.`,
       },
       {
         src: './screenshots/tcmb-rates/02-selection-screen.jpg',
-        tag: 'Selection Screen',
+        tag: { en: 'Selection Screen', tr: 'Seçim Ekranı (ZIG_TCMB)' },
         caption: {
           en: 'T-Code ZIG_TCMB selection screen allowing dynamic date queries and switching between Container ALV and Reuse ALV output modes.',
           tr: 'Dinamik tarih sorgulaması ve Container ALV / Reuse ALV format seçimi sunan ZIG_TCMB seçim ekranı.',
@@ -1154,7 +1149,7 @@ ENDMETHOD.`,
       },
       {
         src: './screenshots/tcmb-rates/03-cl-bcs-html-email.png',
-        tag: 'CL_BCS HTML Email',
+        tag: { en: 'CL_BCS HTML Email', tr: 'CL_BCS HTML Özet E-Posta' },
         caption: {
           en: 'Automated CL_BCS email delivering an embedded HTML summary table of key currencies alongside the Kurlar.csv attachment.',
           tr: 'Popüler kurları HTML özet tablosu olarak gövdede sunan ve Kurlar.csv dosyasını ek olarak ileten otomatik CL_BCS e-postası.',
@@ -1162,7 +1157,7 @@ ENDMETHOD.`,
       },
       {
         src: './screenshots/tcmb-rates/04-adobe-form-pdf.png',
-        tag: 'Adobe Form PDF',
+        tag: { en: 'Adobe Form PDF', tr: 'Adobe Form PDF Çıktısı' },
         caption: {
           en: 'Generated Adobe Form (ZIG_TCMB_RATE_AF) print preview displaying formatted Forex and Banknote buying/selling rates.',
           tr: 'Seçilen döviz kurları için ZIG_TCMB_RATE_AF üzerinden üretilen Adobe Form PDF çıktısı.',
@@ -1170,7 +1165,7 @@ ENDMETHOD.`,
       },
       {
         src: './screenshots/tcmb-rates/05-utf8-excel-export.jpg',
-        tag: 'UTF-8 BOM Excel Export',
+        tag: { en: 'UTF-8 BOM Excel Export', tr: 'UTF-8 BOM Excel Çıktısı' },
         caption: {
           en: 'Excel output prefixed with UTF-8 BOM (0xEF, 0xBB, 0xBF) and Codepage 4110 preserving Turkish currency names cleanly.',
           tr: 'UTF-8 BOM (0xEF, 0xBB, 0xBF) ve Codepage 4110 ile Türkçe karakterlerin bozulmadan açıldığı Excel çıktısı.',
@@ -1436,21 +1431,27 @@ export const TIMELINE_ENTRIES: TimelineEntry[] = [
     id: 'freelance-sap',
     type: 'experience',
     period: { en: 'Dec 2026', tr: 'Ara 2026' },
-    role: { en: 'Freelance SAP ABAP Developer', tr: 'SAP ABAP Developer (Proje Bazlı / Freelance)' },
-    organization: { en: 'Enterprise Integration Project (Live / PROD Delivery)', tr: 'Kurumsal Entegrasyon Projesi (Canlı / PROD Teslimatı)' },
-    badge: { en: 'Live PROD', tr: 'Canlı PROD' },
+    role: { en: 'Freelance SAP ABAP Developer', tr: 'SAP ABAP Geliştirici (Proje Bazlı / Freelance)' },
+    organization: {
+      en: 'Enterprise Manufacturing & Operations Client (NDA · Live PROD Delivery)',
+      tr: 'Kurumsal Üretim & Operasyon Müşterisi (NDA · Canlı PROD Teslimatı)',
+    },
+    badge: { en: 'Live PROD · 3 Modules', tr: 'Canlı PROD · 3 Modül' },
     isHighlight: true,
     bullets: [
       {
-        en: 'Developed and deployed custom RFC-enabled function modules (ZFM_*) and SOAP Web Services to production (PROD) across SAP PM/CS, HR, and MM modules for external system integrations.',
-        tr: 'Harici sistem entegrasyonları kapsamında SAP PM/CS, HR ve MM modülleri için RFC tabanlı özel fonksiyon modülleri (ZFM_*) ve SOAP Web Servisleri geliştirip canlıya (PROD) aldı.',
+        en: 'Delivered cross-module RFC function modules (ZFM_*) and SOAMANAGER SOAP Web Services spanning 3 core SAP modules (PM/CS, HR, MM) to integrate an external enterprise operations platform into live production.',
+        tr: 'Harici kurumsal operasyon platformunu canlı SAP sistemine entegre etmek üzere 3 ana SAP modülünü (PM/CS, HR, MM) kapsayan özel RFC fonksiyon modülleri (ZFM_*) ve SOAMANAGER SOAP Web Servisleri geliştirip canlıya (PROD) aldı.',
       },
       {
-        en: 'Engineered active/inactive status filtering on Functional Location (IFLOT) and Object Status (JEST) tables; executed end-to-end SoapUI verification and managed SE09 Transport Requests across DEV, QA, and PROD.',
-        tr: 'Teknik birim (IFLOT) ve statü (JEST) tabloları üzerinde aktif/pasif durum filtreleme mantığı kurguladı; DEV, QA ve PROD ortamları arasında SE09 Transport yönetimi ve SoapUI uçtan uca doğrulama testlerini tamamladı.',
+        en: 'Engineered deterministic active/inactive status filtering on Functional Location (IFLOT) and Object Status (JEST) datasets; verified end-to-end positive/negative WSDL contracts via SoapUI and led zero-regression SE09 Transport releases across a 3-tier landscape (DEV → QA → PROD).',
+        tr: 'Teknik birim (IFLOT) ve obje statüsü (JEST) veri setleri üzerinde aktif/pasif durum filtreleme mantığı kurguladı; tüm pozitif/negatif WSDL sözleşmelerini SoapUI ile uçtan uca doğrulayıp 3 katmanlı ortamda (DEV → QA → PROD) hatasız SE09 Transport geçişlerini yönetti.',
       },
     ],
-    tags: ['PM/CS', 'HR', 'MM', 'ZFM_* RFC', 'SOAMANAGER', 'IFLOT/JEST', 'SoapUI', 'SE09'],
+    tags: {
+      en: ['PM/CS · HR · MM', 'ZFM_* RFC', 'SOAMANAGER SOAP', 'IFLOT / JEST', 'SoapUI E2E', 'SE09 (DEV → QA → PROD)'],
+      tr: ['PM/CS · HR · MM', 'ZFM_* RFC', 'SOAMANAGER SOAP', 'IFLOT / JEST', 'SoapUI Uçtan Uca Test', 'SE09 (DEV → QA → PROD)'],
+    },
   },
   {
     id: 'vitycode-intern',
@@ -1468,7 +1469,10 @@ export const TIMELINE_ENTRIES: TimelineEntry[] = [
         tr: 'REST/XML dış sistem entegrasyonu (IF_HTTP_CLIENT), SmartForms/Adobe Forms çıktıları, özel kilit nesneleri, rol bazlı yetkilendirme ve SM36 günlük arka plan işleri kurguladı.',
       },
     ],
-    tags: ['OO ABAP', 'Dynpro', 'Container ALV', 'SEGW OData V2', 'SAPUI5', 'IF_HTTP_CLIENT', 'Forms'],
+    tags: {
+      en: ['OO ABAP', 'Dynpro', 'Container ALV', 'SEGW OData V2', 'SAPUI5', 'IF_HTTP_CLIENT', 'Forms'],
+      tr: ['OO ABAP', 'Dynpro', 'Container ALV', 'SEGW OData V2', 'SAPUI5', 'IF_HTTP_CLIENT', 'Formlar'],
+    },
   },
   {
     id: 'logiscool',
@@ -1482,7 +1486,10 @@ export const TIMELINE_ENTRIES: TimelineEntry[] = [
         tr: 'İlkokul, ortaokul ve lise öğrencilerine algoritma mantığı, kodlama temelleri ve analitik problem çözme üzerine uygulamalı eğitimler verdi.',
       },
     ],
-    tags: ['Algorithms', 'Technical Mentoring', 'Problem Solving'],
+    tags: {
+      en: ['Algorithms', 'Technical Mentoring', 'Problem Solving'],
+      tr: ['Algoritmalar', 'Teknik Mentorluk', 'Problem Çözme'],
+    },
   },
   {
     id: 'university',
@@ -1499,11 +1506,14 @@ export const TIMELINE_ENTRIES: TimelineEntry[] = [
     badge: { en: 'GPA: 3.32 / 4.00', tr: 'GNO: 3.32 / 4.00' },
     bullets: [
       {
-        en: 'Senior-year Computer Engineering student in a 100% English-medium program with strong foundations in Software Architecture, OOP/UML, Database Systems, and Algorithms.',
-        tr: '%100 İngilizce eğitim veren Bilgisayar Mühendisliği 4. sınıf öğrencisi; Yazılım Mimarisi, OOP/UML, Veritabanı Sistemleri ve Algoritmalar alanlarında güçlü akademik temel.',
+        en: '4th-year student focused on Software Architecture, OOP/UML, Database Systems, and Data Structures & Algorithms.',
+        tr: 'Yazılım Mimarisi, OOP/UML, Veritabanı Sistemleri ile Veri Yapıları ve Algoritmalar odaklı 4. sınıf öğrencisi.',
       },
     ],
-    tags: ['100% English', 'GPA 3.32 / 4.00', 'OOP / UML', 'Databases & Algorithms'],
+    tags: {
+      en: ['GPA 3.32 / 4.00', 'Software Architecture', 'OOP / UML', 'Databases & Algorithms'],
+      tr: ['GNO 3.32 / 4.00', 'Yazılım Mimarisi', 'OOP / UML', 'Veritabanları ve Algoritmalar'],
+    },
   },
 ];
 

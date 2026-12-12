@@ -16,7 +16,7 @@ export interface ArchNode {
 export interface ProjectScreenshot {
   src: string;
   caption: LocalizedText;
-  tag: string;
+  tag: LocalizedText;
 }
 
 export interface TechnicalObjectRow {
@@ -96,7 +96,7 @@ export interface TimelineEntry {
   badge?: LocalizedText;
   isHighlight?: boolean;
   bullets: LocalizedText[];
-  tags?: string[];
+  tags?: { en: string[]; tr: string[] };
 }
 
 export interface AchievementItem {

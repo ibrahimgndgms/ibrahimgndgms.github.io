@@ -1,27 +1,23 @@
 import { ArrowUpRight } from 'lucide-react';
 import { SAP_COURSES, UI_COPY } from '../data/portfolioData';
-import type { Language } from '../types/portfolio';
+import type { Language, SapCourse } from '../types/portfolio';
 
 interface TechStackSectionProps {
   lang: Language;
 }
 
+// Focused 17-item core stack across 3 architectural domains
 const MINIMAL_STACK_ROWS = [
   {
     id: 'abap-cloud',
     label: { en: 'ABAP Cloud & BTP', tr: 'ABAP Cloud & BTP' },
     items: [
       'Managed RAP (strict 2, Draft)',
-      'EML',
       'CDS View Entities',
-      'BDEF & Abstract Entities',
-      'Metadata Extensions',
+      'EML & BDEF',
       'OData V2 / V4',
       'Fiori Elements',
-      'Dynamic Feature Control',
-      'Instance Auth',
-      'ABAP Unit',
-      'ATC Clean Core',
+      'ABAP Unit & ATC Clean Core',
     ],
   },
   {
@@ -29,36 +25,31 @@ const MINIMAL_STACK_ROWS = [
     label: { en: 'Classic ABAP & Integration', tr: 'Classic ABAP & Entegrasyon' },
     items: [
       'OO ABAP',
-      'SE11 DDIC',
-      'Container ALV',
-      'Dynpro (PBO / PAI)',
-      'RFC (ZFM_*)',
-      'SOAP / REST (SOAMANAGER, IF_HTTP_CLIENT)',
+      'RFC & SOAP (SOAMANAGER)',
+      'REST / XML (IF_HTTP_CLIENT)',
+      'Container ALV & Dynpro',
       'SmartForms & Adobe Forms',
-      'CL_BCS',
-      'Lock & Authorization Objects',
-      'SNRO',
-      'SM36 / SM37',
-      'SE09 Transport',
+      'Lock, Auth & SE09 Transport',
     ],
   },
   {
     id: 'tools-languages',
     label: { en: 'UI, Languages & Tools', tr: 'UI, Yazılım & Araçlar' },
     items: [
-      'Eclipse ADT',
-      'SAP GUI',
-      'SAPUI5 (Fiori Freestyle)',
-      'SEGW',
-      'SoapUI',
-      'Open SQL',
-      'JavaScript / TypeScript',
-      'Python',
-      'C / C++',
-      'Git / GitHub',
+      'Eclipse ADT & SAP GUI',
+      'SAPUI5 & SEGW',
+      'Open SQL & SQL',
+      'JavaScript / Python',
+      'Git & SoapUI',
     ],
   },
 ];
+
+const COURSE_LEVEL_LABELS: Record<SapCourse['level'], { en: string; tr: string }> = {
+  Advanced: { en: 'Advanced', tr: 'İleri Seviye' },
+  Intermediate: { en: 'Intermediate', tr: 'Orta Seviye' },
+  Beginner: { en: 'Beginner', tr: 'Başlangıç' },
+};
 
 export function TechStackSection({ lang }: TechStackSectionProps) {
   const copy = UI_COPY[lang].stack;
@@ -122,7 +113,7 @@ export function TechStackSection({ lang }: TechStackSectionProps) {
                 </div>
 
                 <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-1 pl-[86px] text-sm text-neutral-500 sm:pl-0 dark:text-neutral-400">
-                  <span>{course.level}</span>
+                  <span>{COURSE_LEVEL_LABELS[course.level][lang]}</span>
                   <span className="font-mono">{course.date[lang]}</span>
                   {course.badgeUrl ? (
                     <a

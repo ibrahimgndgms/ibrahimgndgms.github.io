@@ -168,7 +168,7 @@ export function ProjectDetailPage({
                 <div className="min-h-[68px]">
                   <div className="flex items-center justify-between gap-3">
                     <span className="font-mono text-xs font-semibold text-[#0070F2] dark:text-[#4DA3FF]">
-                      {activeShot.tag}
+                      {activeShot.tag[lang]}
                     </span>
                     {/* Mobile-only side arrows */}
                     {project.screenshots.length > 1 && (
@@ -210,11 +210,11 @@ export function ProjectDetailPage({
                             ? 'border-[#0070F2] ring-2 ring-[#0070F2]/20'
                             : 'border-neutral-200 opacity-70 hover:opacity-100 dark:border-neutral-800 dark:bg-neutral-900'
                         }`}
-                        title={shot.tag}
+                        title={shot.tag[lang]}
                       >
                         <img
                           src={shot.src}
-                          alt={shot.tag}
+                          alt={shot.tag[lang]}
                           loading="lazy"
                           className="h-full w-full object-contain"
                         />
@@ -394,25 +394,30 @@ export function ProjectDetailPage({
               </button>
 
               {showCode && (
-                <div className="relative border-t border-neutral-200 dark:border-neutral-800">
-                  <button
-                    type="button"
-                    onClick={handleCopyCode}
-                    className="absolute top-3 right-3 inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-neutral-200 bg-white px-2.5 py-1 text-xs font-medium text-neutral-600 transition-colors hover:border-[#0070F2] hover:text-[#0070F2] dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-300"
-                  >
-                    {copiedCode ? (
-                      <>
-                        <Check className="h-3.5 w-3.5 text-emerald-600" />
-                        <span>{lang === 'en' ? 'Copied' : 'Kopyalandı'}</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="h-3.5 w-3.5" />
-                        <span>{lang === 'en' ? 'Copy' : 'Kopyala'}</span>
-                      </>
-                    )}
-                  </button>
-                  <pre className="custom-scroll overflow-x-auto p-5 pr-24 font-mono text-[13px] leading-relaxed text-neutral-800 dark:text-neutral-200">
+                <div className="border-t border-neutral-200 dark:border-neutral-800">
+                  <div className="flex items-center justify-between border-b border-neutral-200/80 bg-[#F3F4F6]/70 px-4 py-2 dark:border-neutral-800 dark:bg-[#131720]">
+                    <span className="font-mono text-xs uppercase text-neutral-500 dark:text-neutral-400">
+                      {project.codeSnippet.language}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={handleCopyCode}
+                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-neutral-200 bg-white px-2.5 py-1 text-xs font-medium text-neutral-700 transition-colors hover:border-[#0070F2] hover:text-[#0070F2] dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-neutral-600 dark:hover:bg-neutral-800"
+                    >
+                      {copiedCode ? (
+                        <>
+                          <Check className="h-3.5 w-3.5 text-emerald-600" />
+                          <span>{lang === 'en' ? 'Copied' : 'Kopyalandı'}</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="h-3.5 w-3.5" />
+                          <span>{lang === 'en' ? 'Copy' : 'Kopyala'}</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                  <pre className="custom-scroll overflow-x-auto p-4 font-mono text-[13px] leading-relaxed text-neutral-800 sm:p-5 dark:text-neutral-200">
                     <code>{project.codeSnippet.code}</code>
                   </pre>
                 </div>

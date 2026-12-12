@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ContactFooter } from './components/ContactFooter';
+import { CvPreviewModal } from './components/CvPreviewModal';
 import { Hero } from './components/Hero';
 import { Lightbox } from './components/Lightbox';
 import { Navbar } from './components/Navbar';
@@ -24,7 +25,6 @@ export function App() {
     return saved === 'tr' ? 'tr' : 'en';
   });
 
-  // Bright pure-white light mode by default
   const [darkMode, setDarkMode] = useState<boolean>(() => {
     const saved = localStorage.getItem('sap_portfolio_theme');
     return saved === 'dark';
@@ -33,6 +33,8 @@ export function App() {
   const [activeProjectId, setActiveProjectId] = useState<string | null>(() =>
     parseProjectIdFromHash()
   );
+
+  const [cvPreviewOpen, setCvPreviewOpen] = useState(false);
 
   const [lightboxState, setLightboxState] = useState<{
     screenshots: ProjectScreenshot[];
@@ -131,14 +133,24 @@ export function App() {
         </main>
       ) : (
         <main>
-          <Hero lang={lang} onExploreProjects={() => handleNavigateSection('projects')} />
+          <Hero
+            lang={lang}
+            onExploreProjects={() => handleNavigateSection('projects')}
+            onOpenCvPreview={() => setCvPreviewOpen(true)}
+          />
           <ProjectsSection lang={lang} onSelectProject={handleSelectProject} />
           <TechStackSection lang={lang} />
           <TimelineSection lang={lang} />
         </main>
       )}
 
-      <ContactFooter lang={lang} />
+      <ContactFooter lang={lang} onOpenCvPreview={() => setCvPreviewOpen(true)} />
+
+      <CvPreviewModal
+        open={cvPreviewOpen}
+        lang={lang}
+        onClose={() => setCvPreviewOpen(false)}
+      />
 
       <Lightbox
         screenshots={lightboxState.screenshots}
