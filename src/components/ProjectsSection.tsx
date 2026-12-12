@@ -98,7 +98,7 @@ export function ProjectsSection({ lang, onSelectProject }: ProjectsSectionProps)
             <h2 className="text-2xl font-bold tracking-tight text-neutral-950 sm:text-3xl dark:text-white">
               {copy.title}
             </h2>
-            <p className="mt-1.5 text-sm text-neutral-500 dark:text-neutral-400">
+            <p className="mt-2 text-base text-neutral-500 dark:text-neutral-400">
               {lang === 'en'
                 ? 'Select a project to open the full architecture report and screens.'
                 : 'Tam mimari rapor, teknik tablolar ve ekran görüntüleri için bir proje seçin.'}
@@ -119,7 +119,7 @@ export function ProjectsSection({ lang, onSelectProject }: ProjectsSectionProps)
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveFilter(f.id)}
-                  className={`cursor-pointer rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors ${
+                  className={`cursor-pointer rounded-md px-3.5 py-2 text-sm font-medium whitespace-nowrap transition-colors ${
                     isActive
                       ? 'bg-[#0070F2] text-white'
                       : 'text-neutral-600 hover:bg-neutral-200/70 hover:text-neutral-950 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-white'

@@ -1,12 +1,15 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
+  ArrowUpRight,
   Check,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   Copy,
   Expand,
   Github,
-  Lock,
 } from 'lucide-react';
 import { CASE_STUDIES, UI_COPY } from '../data/portfolioData';
 import type { Language, ProjectCaseStudy, ProjectScreenshot } from '../types/portfolio';
@@ -27,9 +30,18 @@ export function ProjectDetailPage({
   onSelectProject,
   onOpenLightbox,
 }: ProjectDetailPageProps) {
+  const [selectedShot, setSelectedShot] = useState(0);
+  const [showCode, setShowCode] = useState(false);
   const [copiedCode, setCopiedCode] = useState(false);
+
   const copy = UI_COPY[lang].projects;
   const m = copy.modal;
+
+  useEffect(() => {
+    setSelectedShot(0);
+    setShowCode(false);
+    setCopiedCode(false);
+  }, [project.id]);
 
   const currentIdx = CASE_STUDIES.findIndex((p) => p.id === project.id);
   const prevProject = currentIdx > 0 ? CASE_STUDIES[currentIdx - 1] : null;
@@ -37,6 +49,9 @@ export function ProjectDetailPage({
     currentIdx >= 0 && currentIdx < CASE_STUDIES.length - 1
       ? CASE_STUDIES[currentIdx + 1]
       : null;
+
+  const hasShots = project.screenshots.length > 0;
+  const activeShot = hasShots ? project.screenshots[selectedShot] ?? project.screenshots[0] : null;
 
   const handleCopyCode = async () => {
     if (!project.codeSnippet) return;
@@ -56,15 +71,15 @@ export function ProjectDetailPage({
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex cursor-pointer items-center gap-1.5 text-sm font-medium text-neutral-500 transition-colors hover:text-[#0070F2] dark:text-neutral-400 dark:hover:text-[#4DA3FF]"
+          className="inline-flex cursor-pointer items-center gap-1.5 text-[15px] font-medium text-neutral-500 transition-colors hover:text-[#0070F2] dark:text-neutral-400 dark:hover:text-[#4DA3FF]"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>{lang === 'en' ? 'Personal Projects' : 'Kişisel Projelerim'}</span>
         </button>
 
-        {/* Editorial Header */}
+        {/* Clean Editorial Header */}
         <header className="mt-7 border-b border-neutral-200 pb-8 dark:border-neutral-800">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-neutral-500 dark:text-neutral-400">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-neutral-500 dark:text-neutral-400">
             <span className="font-medium text-[#0070F2] dark:text-[#4DA3FF]">
               {project.categoryLabel[lang]}
             </span>
@@ -78,74 +93,126 @@ export function ProjectDetailPage({
             {project.title[lang]}
           </h1>
 
-          <p className="mt-3 text-base leading-relaxed text-neutral-600 sm:text-lg dark:text-neutral-300">
+          <p className="mt-3 text-lg leading-relaxed text-neutral-600 dark:text-neutral-300">
             {project.subtitle[lang]}
           </p>
 
-          {/* Actions & Status Row */}
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            {project.isNda ? (
-              <span className="inline-flex items-center gap-1.5 rounded-lg border border-neutral-300 bg-neutral-50 px-3.5 py-2 text-xs font-medium text-neutral-700 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-300">
-                <Lock className="h-3.5 w-3.5" />
-                <span>{copy.ndaLabel}</span>
-              </span>
-            ) : (
-              project.githubUrl && (
-                <a
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg border border-neutral-300 bg-white px-4 py-2 text-xs font-medium text-neutral-800 transition-colors hover:border-[#0070F2] hover:text-[#0070F2] dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200"
-                >
-                  <Github className="h-3.5 w-3.5" />
-                  <span>{copy.githubBtn}</span>
-                </a>
-              )
+          <div className="mt-6 flex flex-wrap items-center gap-4">
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#0070F2] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#005BC5]"
+              >
+                <Github className="h-4 w-4" />
+                <span>{copy.githubBtn}</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
             )}
-            <span className="rounded-lg border border-neutral-200 bg-[#FAFAFA] px-3 py-2 font-mono text-xs text-neutral-700 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300">
+            <span className="font-mono text-sm text-neutral-500 dark:text-neutral-400">
               {project.badge[lang]}
             </span>
           </div>
         </header>
 
-        {/* NDA Compliance Statement */}
-        {project.isNda && (
-          <div className="mt-8 border-l-2 border-[#0070F2] bg-[#F8F9FA] px-4 py-3 text-xs leading-relaxed text-neutral-600 dark:bg-neutral-900/70 dark:text-neutral-300">
-            {m.ndaNotice}
-          </div>
+        {/* Single Clean Interactive Screen Showcase (Zero Duplication) */}
+        {hasShots && activeShot && (
+          <section className="mt-10">
+            <div className="overflow-hidden rounded-xl border border-neutral-200 bg-[#F8F9FA] dark:border-neutral-800 dark:bg-[#11141B]">
+              {/* Main Active Screenshot */}
+              <div className="relative flex items-center justify-center p-3 sm:p-4">
+                <button
+                  type="button"
+                  onClick={() => onOpenLightbox(project.screenshots, selectedShot)}
+                  className="group relative block w-full cursor-zoom-in overflow-hidden rounded-lg border border-neutral-200/80 bg-white focus:outline-none dark:border-neutral-800"
+                >
+                  <img
+                    src={activeShot.src}
+                    alt={activeShot.caption[lang]}
+                    className="max-h-[460px] w-full object-contain"
+                  />
+                  <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-md border border-neutral-200 bg-white/95 px-3 py-1.5 text-xs font-medium text-neutral-700 shadow-xs transition-colors group-hover:text-[#0070F2] dark:border-neutral-700 dark:bg-neutral-900/95 dark:text-neutral-200">
+                    <Expand className="h-3.5 w-3.5" />
+                    <span>{lang === 'en' ? 'Fullscreen' : 'Tam Ekran'}</span>
+                  </span>
+                </button>
+              </div>
+
+              {/* Caption + Screen Navigation Bar */}
+              <div className="border-t border-neutral-200 bg-white px-5 py-4 dark:border-neutral-800 dark:bg-[#11141B]">
+                <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+                  <div className="min-w-0">
+                    <div className="font-mono text-xs font-semibold text-[#0070F2] dark:text-[#4DA3FF]">
+                      {activeShot.tag}
+                    </div>
+                    <p className="mt-1 text-[15px] leading-relaxed text-neutral-700 dark:text-neutral-300">
+                      {activeShot.caption[lang]}
+                    </p>
+                  </div>
+
+                  {project.screenshots.length > 1 && (
+                    <div className="flex shrink-0 items-center gap-2 self-end sm:self-center">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setSelectedShot(
+                            (selectedShot - 1 + project.screenshots.length) %
+                              project.screenshots.length
+                          )
+                        }
+                        className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-neutral-200 bg-white text-neutral-700 transition-colors hover:border-[#0070F2] hover:text-[#0070F2] dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-300"
+                        aria-label={lang === 'en' ? 'Previous screen' : 'Önceki ekran'}
+                      >
+                        <ChevronLeft className="h-4 w-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setSelectedShot((selectedShot + 1) % project.screenshots.length)
+                        }
+                        className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-neutral-200 bg-white text-neutral-700 transition-colors hover:border-[#0070F2] hover:text-[#0070F2] dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-300"
+                        aria-label={lang === 'en' ? 'Next screen' : 'Sonraki ekran'}
+                      >
+                        <ChevronRight className="h-4 w-4" />
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                {/* Clean Selectable Thumbnail Strip */}
+                {project.screenshots.length > 1 && (
+                  <div className="mt-4 flex gap-2.5 overflow-x-auto pb-1">
+                    {project.screenshots.map((shot, idx) => (
+                      <button
+                        key={shot.src}
+                        type="button"
+                        onClick={() => setSelectedShot(idx)}
+                        className={`group/thumb relative h-16 w-28 shrink-0 cursor-pointer overflow-hidden rounded-md border bg-[#F8F9FA] p-1 transition-all ${
+                          idx === selectedShot
+                            ? 'border-[#0070F2] ring-2 ring-[#0070F2]/20'
+                            : 'border-neutral-200 opacity-70 hover:opacity-100 dark:border-neutral-800 dark:bg-neutral-900'
+                        }`}
+                        title={shot.tag}
+                      >
+                        <img
+                          src={shot.src}
+                          alt={shot.tag}
+                          loading="lazy"
+                          className="h-full w-full object-contain"
+                        />
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          </section>
         )}
 
-        {/* Primary Lead Screenshot (if available) */}
-        {project.screenshots.length > 0 && (
-          <div className="mt-10">
-            <button
-              type="button"
-              onClick={() => onOpenLightbox(project.screenshots, 0)}
-              className="group relative block w-full cursor-zoom-in overflow-hidden rounded-xl border border-neutral-200 bg-[#F8F9FA] text-left transition-colors hover:border-neutral-300 dark:border-neutral-800 dark:bg-neutral-900"
-            >
-              <img
-                src={project.screenshots[0].src}
-                alt={project.screenshots[0].caption[lang]}
-                className="w-full object-contain"
-              />
-              <span className="absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-md border border-neutral-200 bg-white/95 px-2.5 py-1 text-xs font-medium text-neutral-700 shadow-xs transition-opacity group-hover:text-[#0070F2] dark:border-neutral-700 dark:bg-neutral-900/95 dark:text-neutral-200">
-                <Expand className="h-3.5 w-3.5" />
-                <span>{lang === 'en' ? 'Expand' : 'Büyüt'}</span>
-              </span>
-            </button>
-            <p className="mt-2.5 text-xs text-neutral-500 dark:text-neutral-400">
-              <span className="font-mono font-medium text-neutral-700 dark:text-neutral-300">
-                {project.screenshots[0].tag}
-              </span>{' '}
-              — {project.screenshots[0].caption[lang]}
-            </p>
-          </div>
-        )}
-
-        {/* 01 · Problem & Architectural Solution */}
-        <section className="mt-12 border-t border-neutral-200 pt-8 dark:border-neutral-800">
-          <div className="font-mono text-xs text-neutral-400">01</div>
-          <h2 className="mt-1 text-xl font-semibold text-neutral-950 dark:text-white">
+        {/* Overview: Problem & Architectural Solution */}
+        <section className="mt-12 border-t border-neutral-200 pt-9 dark:border-neutral-800">
+          <h2 className="text-xl font-semibold text-neutral-950 dark:text-white">
             {m.overview}
           </h2>
 
@@ -154,7 +221,7 @@ export function ProjectDetailPage({
               <h3 className="text-xs font-semibold tracking-wider text-neutral-500 uppercase dark:text-neutral-400">
                 {copy.challengeLabel}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+              <p className="mt-2.5 text-base leading-relaxed text-neutral-700 dark:text-neutral-300">
                 {project.challenge[lang]}
               </p>
             </div>
@@ -162,30 +229,28 @@ export function ProjectDetailPage({
               <h3 className="text-xs font-semibold tracking-wider text-[#0070F2] uppercase dark:text-[#4DA3FF]">
                 {copy.solutionLabel}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-neutral-700 dark:text-neutral-300">
+              <p className="mt-2.5 text-base leading-relaxed text-neutral-700 dark:text-neutral-300">
                 {project.solution[lang]}
               </p>
             </div>
           </div>
 
-          {/* Key Outcomes */}
-          <ul className="mt-6 grid gap-2 border-t border-neutral-100 pt-5 sm:grid-cols-3 dark:border-neutral-800/80">
+          <ul className="mt-7 grid gap-3 border-t border-neutral-100 pt-6 sm:grid-cols-3 dark:border-neutral-800/80">
             {project.highlights.map((hl, idx) => (
               <li
                 key={idx}
-                className="flex items-start gap-2 text-xs font-medium text-neutral-700 dark:text-neutral-300"
+                className="flex items-start gap-2 text-sm font-medium text-neutral-800 dark:text-neutral-200"
               >
-                <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0070F2] dark:text-[#4DA3FF]" />
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#0070F2] dark:text-[#4DA3FF]" />
                 <span>{hl[lang]}</span>
               </li>
             ))}
           </ul>
         </section>
 
-        {/* 02 · System Architecture Flow & Tech Stack */}
-        <section className="mt-12 border-t border-neutral-200 pt-8 dark:border-neutral-800">
-          <div className="font-mono text-xs text-neutral-400">02</div>
-          <h2 className="mt-1 text-xl font-semibold text-neutral-950 dark:text-white">
+        {/* System Architecture & Tech Stack */}
+        <section className="mt-12 border-t border-neutral-200 pt-9 dark:border-neutral-800">
+          <h2 className="text-xl font-semibold text-neutral-950 dark:text-white">
             {copy.archLabel}
           </h2>
 
@@ -193,70 +258,45 @@ export function ProjectDetailPage({
             <ArchitectureFlow nodes={project.architectureFlow} lang={lang} />
           </div>
 
-          <div className="mt-4 flex flex-wrap gap-2">
-            {project.tags.map((tag) => (
-              <span
-                key={tag}
-                className="rounded-md border border-neutral-200 bg-white px-2.5 py-1 font-mono text-xs text-neutral-700 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300"
-              >
-                {tag}
+          <p className="mt-5 text-[15px] leading-8 text-neutral-600 dark:text-neutral-300">
+            {project.tags.map((tag, idx) => (
+              <span key={tag}>
+                <span className="font-mono text-sm text-neutral-800 dark:text-neutral-200">
+                  {tag}
+                </span>
+                {idx < project.tags.length - 1 && (
+                  <span className="mx-2 text-neutral-300 dark:text-neutral-700">·</span>
+                )}
               </span>
             ))}
-          </div>
-
-          {/* Runtime Architecture Components (for blueprint-backed projects) */}
-          {project.blueprintItems && project.blueprintItems.length > 0 && (
-            <div className="mt-6 grid gap-4 sm:grid-cols-2">
-              {project.blueprintItems.map((item) => (
-                <div
-                  key={item.label}
-                  className="rounded-lg border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-[#11141B]"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-semibold text-neutral-950 dark:text-white">
-                      {item.label}
-                    </span>
-                    {item.badge && (
-                      <span className="font-mono text-[10px] font-medium text-[#0070F2] dark:text-[#4DA3FF]">
-                        {item.badge}
-                      </span>
-                    )}
-                  </div>
-                  <p className="mt-1.5 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
-                    {item.detail[lang]}
-                  </p>
-                </div>
-              ))}
-            </div>
-          )}
+          </p>
         </section>
 
-        {/* 03 · Technical Objects Table */}
-        <section className="mt-12 border-t border-neutral-200 pt-8 dark:border-neutral-800">
-          <div className="font-mono text-xs text-neutral-400">03</div>
-          <h2 className="mt-1 text-xl font-semibold text-neutral-950 dark:text-white">
+        {/* Technical Objects Table */}
+        <section className="mt-12 border-t border-neutral-200 pt-9 dark:border-neutral-800">
+          <h2 className="text-xl font-semibold text-neutral-950 dark:text-white">
             {m.objects}
           </h2>
 
           <div className="mt-5 overflow-x-auto border-y border-neutral-200 dark:border-neutral-800">
-            <table className="w-full border-collapse text-left text-sm">
+            <table className="w-full border-collapse text-left">
               <thead>
-                <tr className="border-b border-neutral-200 text-xs font-medium text-neutral-500 dark:border-neutral-800 dark:text-neutral-400">
-                  <th className="py-3 pr-4">{m.layerCol}</th>
-                  <th className="py-3 pr-4">{m.objectCol}</th>
-                  <th className="py-3">{m.purposeCol}</th>
+                <tr className="border-b border-neutral-200 text-xs font-semibold tracking-wide text-neutral-500 uppercase dark:border-neutral-800 dark:text-neutral-400">
+                  <th className="py-3.5 pr-5">{m.layerCol}</th>
+                  <th className="py-3.5 pr-5">{m.objectCol}</th>
+                  <th className="py-3.5">{m.purposeCol}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800/80">
                 {project.technicalObjects.map((row, idx) => (
                   <tr key={idx}>
-                    <td className="py-3.5 pr-4 align-top text-xs font-medium whitespace-nowrap text-neutral-500 dark:text-neutral-400">
+                    <td className="py-4 pr-5 align-top text-sm font-medium whitespace-nowrap text-neutral-500 dark:text-neutral-400">
                       {row.layer[lang]}
                     </td>
-                    <td className="py-3.5 pr-4 align-top font-mono text-xs font-medium text-neutral-950 dark:text-neutral-100">
+                    <td className="py-4 pr-5 align-top font-mono text-sm font-medium text-neutral-950 dark:text-neutral-100">
                       {row.objectName}
                     </td>
-                    <td className="py-3.5 align-top text-xs leading-relaxed text-neutral-600 dark:text-neutral-300">
+                    <td className="py-4 align-top text-[15px] leading-relaxed text-neutral-600 dark:text-neutral-300">
                       {row.purpose[lang]}
                     </td>
                   </tr>
@@ -266,110 +306,90 @@ export function ProjectDetailPage({
           </div>
         </section>
 
-        {/* 04 · Key Engineering Decisions */}
-        <section className="mt-12 border-t border-neutral-200 pt-8 dark:border-neutral-800">
-          <div className="font-mono text-xs text-neutral-400">04</div>
-          <h2 className="mt-1 text-xl font-semibold text-neutral-950 dark:text-white">
+        {/* Key Engineering Decisions + Clean Collapsible Code Excerpt */}
+        <section className="mt-12 border-t border-neutral-200 pt-9 dark:border-neutral-800">
+          <h2 className="text-xl font-semibold text-neutral-950 dark:text-white">
             {m.engineering}
           </h2>
 
-          <div className="mt-5 space-y-5">
+          <div className="mt-6 space-y-6">
             {project.engineeringNotes.map((note, idx) => (
               <div
                 key={idx}
-                className="border-l-2 border-neutral-200 pl-4 dark:border-neutral-800"
+                className="border-l-2 border-neutral-200 pl-5 dark:border-neutral-800"
               >
-                <h3 className="text-sm font-semibold text-neutral-950 dark:text-white">
+                <h3 className="text-base font-semibold text-neutral-950 dark:text-white">
                   {note.title[lang]}
                 </h3>
-                <p className="mt-1 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+                <p className="mt-1.5 text-[15px] leading-relaxed text-neutral-600 dark:text-neutral-400">
                   {note.description[lang]}
                 </p>
               </div>
             ))}
           </div>
-        </section>
 
-        {/* 05 · Code Implementation */}
-        {project.codeSnippet && (
-          <section className="mt-12 border-t border-neutral-200 pt-8 dark:border-neutral-800">
-            <div className="font-mono text-xs text-neutral-400">05</div>
-            <h2 className="mt-1 text-xl font-semibold text-neutral-950 dark:text-white">
-              {m.code}
-            </h2>
-
-            <div className="mt-5 overflow-hidden rounded-xl border border-neutral-200 bg-[#F8F9FA] dark:border-neutral-800 dark:bg-[#11141B]">
-              <div className="flex items-center justify-between border-b border-neutral-200 bg-white px-4 py-2.5 text-xs dark:border-neutral-800 dark:bg-[#151922]">
-                <span className="font-medium text-neutral-700 dark:text-neutral-300">
-                  {project.codeSnippet.title[lang]}
-                </span>
-                <div className="flex items-center gap-3">
-                  <span className="font-mono text-[11px] uppercase text-neutral-400">
+          {/* Clean Expandable Code Block */}
+          {project.codeSnippet && (
+            <div className="mt-8 overflow-hidden rounded-xl border border-neutral-200 bg-[#F8F9FA] dark:border-neutral-800 dark:bg-[#11141B]">
+              <button
+                type="button"
+                onClick={() => setShowCode((prev) => !prev)}
+                className="flex w-full cursor-pointer items-center justify-between bg-white px-5 py-3.5 text-left transition-colors hover:bg-neutral-50 dark:bg-[#151922] dark:hover:bg-neutral-900"
+                aria-expanded={showCode}
+              >
+                <div className="flex flex-wrap items-center gap-3">
+                  <span className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
+                    {project.codeSnippet.title[lang]}
+                  </span>
+                  <span className="font-mono text-xs uppercase text-neutral-400">
                     {project.codeSnippet.language}
                   </span>
+                </div>
+                <span className="inline-flex items-center gap-1.5 text-sm font-medium text-[#0070F2] dark:text-[#4DA3FF]">
+                  <span>
+                    {showCode
+                      ? lang === 'en'
+                        ? 'Hide code'
+                        : 'Kodu gizle'
+                      : lang === 'en'
+                        ? 'View code'
+                        : 'Kodu göster'}
+                  </span>
+                  <ChevronDown
+                    className={`h-4 w-4 transition-transform ${showCode ? 'rotate-180' : ''}`}
+                  />
+                </span>
+              </button>
+
+              {showCode && (
+                <div className="relative border-t border-neutral-200 dark:border-neutral-800">
                   <button
                     type="button"
                     onClick={handleCopyCode}
-                    className="inline-flex cursor-pointer items-center gap-1 text-neutral-500 hover:text-[#0070F2] dark:text-neutral-400"
-                    aria-label="Copy code"
+                    className="absolute top-3 right-3 inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-neutral-200 bg-white px-2.5 py-1 text-xs font-medium text-neutral-600 transition-colors hover:border-[#0070F2] hover:text-[#0070F2] dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-300"
                   >
                     {copiedCode ? (
-                      <Check className="h-3.5 w-3.5 text-emerald-600" />
+                      <>
+                        <Check className="h-3.5 w-3.5 text-emerald-600" />
+                        <span>{lang === 'en' ? 'Copied' : 'Kopyalandı'}</span>
+                      </>
                     ) : (
-                      <Copy className="h-3.5 w-3.5" />
+                      <>
+                        <Copy className="h-3.5 w-3.5" />
+                        <span>{lang === 'en' ? 'Copy' : 'Kopyala'}</span>
+                      </>
                     )}
                   </button>
+                  <pre className="custom-scroll overflow-x-auto p-5 pr-24 font-mono text-[13px] leading-relaxed text-neutral-800 dark:text-neutral-200">
+                    <code>{project.codeSnippet.code}</code>
+                  </pre>
                 </div>
-              </div>
-              <pre className="custom-scroll overflow-x-auto p-4 font-mono text-xs leading-relaxed text-neutral-800 dark:text-neutral-200">
-                <code>{project.codeSnippet.code}</code>
-              </pre>
+              )}
             </div>
-          </section>
-        )}
+          )}
+        </section>
 
-        {/* 06 · Full Application Screens Gallery */}
-        {project.screenshots.length > 0 && (
-          <section className="mt-12 border-t border-neutral-200 pt-8 dark:border-neutral-800">
-            <div className="font-mono text-xs text-neutral-400">06</div>
-            <div className="mt-1 flex items-baseline justify-between">
-              <h2 className="text-xl font-semibold text-neutral-950 dark:text-white">
-                {m.gallery}
-              </h2>
-              <span className="font-mono text-xs text-neutral-400">
-                {project.screenshots.length}{' '}
-                {lang === 'en' ? 'screens' : 'ekran'}
-              </span>
-            </div>
-
-            <div className="mt-6 grid gap-6 sm:grid-cols-2">
-              {project.screenshots.map((shot, idx) => (
-                <figure key={shot.src} className="flex flex-col">
-                  <button
-                    type="button"
-                    onClick={() => onOpenLightbox(project.screenshots, idx)}
-                    className="group relative cursor-zoom-in overflow-hidden rounded-xl border border-neutral-200 bg-[#F8F9FA] text-left transition-colors hover:border-neutral-300 dark:border-neutral-800 dark:bg-neutral-900"
-                  >
-                    <img
-                      src={shot.src}
-                      alt={shot.caption[lang]}
-                      loading="lazy"
-                      className="h-52 w-full object-contain p-1.5 transition-transform duration-300 group-hover:scale-[1.015]"
-                    />
-                  </button>
-                  <figcaption className="mt-2.5 text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
-                    <span className="font-mono font-medium text-neutral-900 dark:text-neutral-200">
-                      {String(idx + 1).padStart(2, '0')} · {shot.tag}
-                    </span>
-                    <span className="mt-0.5 block">{shot.caption[lang]}</span>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {/* Prev / Next Full-Page Project Navigation */}
+        {/* Prev / Next Project Navigation */}
         <nav
           aria-label="Case study navigation"
           className="mt-16 grid gap-4 border-t border-neutral-200 pt-8 sm:grid-cols-2 dark:border-neutral-800"
@@ -378,13 +398,13 @@ export function ProjectDetailPage({
             <button
               type="button"
               onClick={() => onSelectProject(prevProject.id)}
-              className="group flex cursor-pointer flex-col rounded-xl border border-neutral-200 bg-white p-4 text-left transition-colors hover:border-[#0070F2]/50 dark:border-neutral-800 dark:bg-[#11141B]"
+              className="group flex cursor-pointer flex-col rounded-xl border border-neutral-200 bg-white p-5 text-left transition-colors hover:border-[#0070F2]/50 dark:border-neutral-800 dark:bg-[#11141B]"
             >
-              <span className="inline-flex items-center gap-1 text-xs text-neutral-400">
-                <ArrowLeft className="h-3.5 w-3.5" />
+              <span className="inline-flex items-center gap-1.5 text-sm text-neutral-400">
+                <ArrowLeft className="h-4 w-4" />
                 {lang === 'en' ? 'Previous Project' : 'Önceki Proje'}
               </span>
-              <span className="mt-1 text-sm font-semibold text-neutral-900 group-hover:text-[#0070F2] dark:text-white dark:group-hover:text-[#4DA3FF]">
+              <span className="mt-1.5 text-base font-semibold text-neutral-900 group-hover:text-[#0070F2] dark:text-white dark:group-hover:text-[#4DA3FF]">
                 {prevProject.title[lang]}
               </span>
             </button>
@@ -396,13 +416,13 @@ export function ProjectDetailPage({
             <button
               type="button"
               onClick={() => onSelectProject(nextProject.id)}
-              className="group flex cursor-pointer flex-col items-end rounded-xl border border-neutral-200 bg-white p-4 text-right transition-colors hover:border-[#0070F2]/50 dark:border-neutral-800 dark:bg-[#11141B]"
+              className="group flex cursor-pointer flex-col items-end rounded-xl border border-neutral-200 bg-white p-5 text-right transition-colors hover:border-[#0070F2]/50 dark:border-neutral-800 dark:bg-[#11141B]"
             >
-              <span className="inline-flex items-center gap-1 text-xs text-neutral-400">
+              <span className="inline-flex items-center gap-1.5 text-sm text-neutral-400">
                 {lang === 'en' ? 'Next Project' : 'Sonraki Proje'}
-                <ArrowRight className="h-3.5 w-3.5" />
+                <ArrowRight className="h-4 w-4" />
               </span>
-              <span className="mt-1 text-sm font-semibold text-neutral-900 group-hover:text-[#0070F2] dark:text-white dark:group-hover:text-[#4DA3FF]">
+              <span className="mt-1.5 text-base font-semibold text-neutral-900 group-hover:text-[#0070F2] dark:text-white dark:group-hover:text-[#4DA3FF]">
                 {nextProject.title[lang]}
               </span>
             </button>

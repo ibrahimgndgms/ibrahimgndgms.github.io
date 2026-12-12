@@ -48,27 +48,25 @@ export function Lightbox({
         className="relative flex max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-2xl dark:border-neutral-800 dark:bg-[#11141B]"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Top bar */}
-        <div className="flex items-center justify-between border-b border-neutral-200 px-4 py-3 dark:border-neutral-800">
+        <div className="flex items-center justify-between border-b border-neutral-200 px-5 py-3.5 dark:border-neutral-800">
           <div className="flex items-center gap-3">
-            <span className="font-mono text-xs font-semibold text-neutral-900 dark:text-white">
+            <span className="font-mono text-sm font-semibold text-neutral-900 dark:text-white">
               {current.tag}
             </span>
-            <span className="font-mono text-xs text-neutral-400">
+            <span className="font-mono text-sm text-neutral-400">
               {activeIndex + 1} / {screenshots.length}
             </span>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border border-neutral-200 text-neutral-600 transition-colors hover:bg-neutral-100 hover:text-neutral-950 dark:border-neutral-700 dark:text-neutral-300 dark:hover:bg-neutral-800"
+            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-md border border-neutral-200 text-neutral-600 transition-colors hover:bg-neutral-100 hover:text-neutral-950 dark:border-neutral-700 dark:text-neutral-300 dark:hover:bg-neutral-800"
             aria-label="Close fullscreen preview"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        {/* Image Stage */}
         <div className="relative flex flex-1 items-center justify-center overflow-auto bg-[#F8F9FA] p-4 sm:p-6 dark:bg-[#0C0E12]">
           <img
             src={current.src}
@@ -83,25 +81,24 @@ export function Lightbox({
                 onClick={() =>
                   onChangeIndex((activeIndex - 1 + screenshots.length) % screenshots.length)
                 }
-                className="absolute left-4 top-1/2 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-800 shadow-sm transition-colors hover:border-[#0070F2] hover:text-[#0070F2] dark:border-neutral-700 dark:bg-neutral-900 dark:text-white"
+                className="absolute left-4 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-800 shadow-sm transition-colors hover:border-[#0070F2] hover:text-[#0070F2] dark:border-neutral-700 dark:bg-neutral-900 dark:text-white"
                 aria-label="Previous screenshot"
               >
-                <ChevronLeft className="h-4 w-4" />
+                <ChevronLeft className="h-5 w-5" />
               </button>
               <button
                 type="button"
                 onClick={() => onChangeIndex((activeIndex + 1) % screenshots.length)}
-                className="absolute right-4 top-1/2 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-800 shadow-sm transition-colors hover:border-[#0070F2] hover:text-[#0070F2] dark:border-neutral-700 dark:bg-neutral-900 dark:text-white"
+                className="absolute right-4 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-800 shadow-sm transition-colors hover:border-[#0070F2] hover:text-[#0070F2] dark:border-neutral-700 dark:bg-neutral-900 dark:text-white"
                 aria-label="Next screenshot"
               >
-                <ChevronRight className="h-4 w-4" />
+                <ChevronRight className="h-5 w-5" />
               </button>
             </>
           )}
         </div>
 
-        {/* Caption Bar */}
-        <div className="border-t border-neutral-200 bg-white px-5 py-3 text-xs leading-relaxed text-neutral-600 dark:border-neutral-800 dark:bg-[#11141B] dark:text-neutral-300">
+        <div className="border-t border-neutral-200 bg-white px-5 py-4 text-[15px] leading-relaxed text-neutral-700 dark:border-neutral-800 dark:bg-[#11141B] dark:text-neutral-300">
           {current.caption[lang]}
         </div>
       </div>

@@ -73,17 +73,16 @@ export function TechStackSection({ lang }: TechStackSectionProps) {
           {lang === 'en' ? 'Technical Stack' : 'Teknik Yetkinlikler'}
         </h2>
 
-        {/* Ultra-Minimal 3-Row Editorial Grid (Matches Timeline Rhythm) */}
         <div className="mt-8 divide-y divide-neutral-200/80 border-y border-neutral-200/80 dark:divide-neutral-800 dark:border-neutral-800">
           {MINIMAL_STACK_ROWS.map((row) => (
             <div
               key={row.id}
-              className="grid gap-2 py-5 sm:grid-cols-12 sm:items-baseline sm:gap-8"
+              className="grid gap-2.5 py-6 sm:grid-cols-12 sm:items-baseline sm:gap-8"
             >
-              <h3 className="text-xs font-semibold tracking-wide text-neutral-500 uppercase sm:col-span-3 dark:text-neutral-400">
+              <h3 className="text-sm font-semibold tracking-wide text-neutral-500 uppercase sm:col-span-3 dark:text-neutral-400">
                 {row.label[lang]}
               </h3>
-              <p className="text-sm leading-7 text-neutral-800 sm:col-span-9 dark:text-neutral-200">
+              <p className="text-[15px] leading-8 text-neutral-800 sm:col-span-9 dark:text-neutral-200">
                 {row.items.map((item, idx) => (
                   <span key={item}>
                     <span>{item}</span>
@@ -97,33 +96,32 @@ export function TechStackSection({ lang }: TechStackSectionProps) {
           ))}
         </div>
 
-        {/* Clean Minimal SAP Learning Table with Official Verified Badge Links */}
-        <div id="sap-learning" className="mt-14">
+        <div id="sap-learning" className="mt-16">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h3 className="text-lg font-semibold text-neutral-950 dark:text-white">
+            <h3 className="text-xl font-semibold text-neutral-950 dark:text-white">
               {copy.learningTitle}
             </h3>
-            <span className="font-mono text-xs text-neutral-500 dark:text-neutral-400">
+            <span className="font-mono text-sm text-neutral-500 dark:text-neutral-400">
               {copy.provider}
             </span>
           </div>
 
-          <div className="mt-4 divide-y divide-neutral-200/80 border-y border-neutral-200/80 dark:divide-neutral-800 dark:border-neutral-800">
+          <div className="mt-5 divide-y divide-neutral-200/80 border-y border-neutral-200/80 dark:divide-neutral-800 dark:border-neutral-800">
             {SAP_COURSES.map((course) => (
               <div
                 key={course.code}
-                className="flex flex-col justify-between gap-2 py-3.5 sm:flex-row sm:items-center"
+                className="flex flex-col justify-between gap-2 py-4 sm:flex-row sm:items-center"
               >
-                <div className="flex items-baseline gap-3">
-                  <span className="w-16 shrink-0 font-mono text-xs font-semibold text-[#0070F2] dark:text-[#4DA3FF]">
+                <div className="flex items-baseline gap-3.5">
+                  <span className="w-[72px] shrink-0 font-mono text-sm font-semibold text-[#0070F2] dark:text-[#4DA3FF]">
                     {course.code}
                   </span>
-                  <span className="text-sm text-neutral-800 dark:text-neutral-200">
+                  <span className="text-[15px] text-neutral-800 dark:text-neutral-200">
                     {course.title}
                   </span>
                 </div>
 
-                <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-1 pl-19 text-xs text-neutral-500 sm:pl-0 dark:text-neutral-400">
+                <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-1 pl-[86px] text-sm text-neutral-500 sm:pl-0 dark:text-neutral-400">
                   <span>{course.level}</span>
                   <span className="font-mono">{course.date[lang]}</span>
                   {course.badgeUrl ? (
@@ -134,10 +132,10 @@ export function TechStackSection({ lang }: TechStackSectionProps) {
                       className="inline-flex items-center gap-0.5 font-medium text-[#0070F2] transition-colors hover:underline dark:text-[#4DA3FF]"
                     >
                       <span>{lang === 'en' ? 'Verify Badge' : 'Rozeti Doğrula'}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" />
+                      <ArrowUpRight className="h-4 w-4" />
                     </a>
                   ) : (
-                    <span className="w-[86px] text-right font-mono text-[11px] text-neutral-400 dark:text-neutral-600">
+                    <span className="w-[100px] text-right font-mono text-xs text-neutral-400 dark:text-neutral-600">
                       —
                     </span>
                   )}

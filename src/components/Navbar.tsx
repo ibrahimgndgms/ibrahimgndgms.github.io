@@ -38,32 +38,29 @@ export function Navbar({
   return (
     <header className="sticky top-0 z-40 border-b border-neutral-200/90 bg-white/95 backdrop-blur-sm transition-colors dark:border-neutral-800 dark:bg-[#0C0E12]/95">
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-5 sm:px-8">
-        {/* Clean Typographic Brand */}
         <button
           type="button"
           onClick={onNavigateHome}
           className="cursor-pointer text-left focus:outline-none"
         >
-          <span className="text-[15px] font-semibold tracking-tight text-neutral-950 transition-colors hover:text-[#0070F2] dark:text-neutral-100 dark:hover:text-[#4DA3FF]">
+          <span className="text-base font-semibold tracking-tight text-neutral-950 transition-colors hover:text-[#0070F2] dark:text-neutral-100 dark:hover:text-[#4DA3FF]">
             {PROFILE.name}
           </span>
         </button>
 
-        {/* Desktop Nav */}
         <nav className="hidden items-center gap-7 md:flex" aria-label="Primary Navigation">
           {navLinks.map((item) => (
             <button
               key={item.id}
               type="button"
               onClick={() => handleLinkClick(item.id)}
-              className="cursor-pointer text-sm font-medium text-neutral-600 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
+              className="cursor-pointer text-[15px] font-medium text-neutral-600 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white"
             >
               {item.label}
             </button>
           ))}
         </nav>
 
-        {/* Right Controls: EN / TR + Theme */}
         <div className="flex items-center gap-3">
           <div
             className="inline-flex items-center rounded-md border border-neutral-200 bg-neutral-50 p-0.5 dark:border-neutral-800 dark:bg-neutral-900"
@@ -73,7 +70,7 @@ export function Navbar({
             <button
               type="button"
               onClick={() => onToggleLang('en')}
-              className={`cursor-pointer rounded px-2 py-1 text-xs font-medium transition-colors ${
+              className={`cursor-pointer rounded px-2.5 py-1 text-[13px] font-medium transition-colors ${
                 lang === 'en'
                   ? 'bg-white text-[#0070F2] shadow-2xs dark:bg-neutral-800 dark:text-[#4DA3FF]'
                   : 'text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-200'
@@ -85,7 +82,7 @@ export function Navbar({
             <button
               type="button"
               onClick={() => onToggleLang('tr')}
-              className={`cursor-pointer rounded px-2 py-1 text-xs font-medium transition-colors ${
+              className={`cursor-pointer rounded px-2.5 py-1 text-[13px] font-medium transition-colors ${
                 lang === 'tr'
                   ? 'bg-white text-[#0070F2] shadow-2xs dark:bg-neutral-800 dark:text-[#4DA3FF]'
                   : 'text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-200'
@@ -99,16 +96,16 @@ export function Navbar({
           <button
             type="button"
             onClick={onToggleTheme}
-            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border border-neutral-200 bg-white text-neutral-600 transition-colors hover:border-neutral-300 hover:text-neutral-950 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-400 dark:hover:text-white"
+            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-md border border-neutral-200 bg-white text-neutral-600 transition-colors hover:border-neutral-300 hover:text-neutral-950 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-400 dark:hover:text-white"
             aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
           >
-            {darkMode ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
+            {darkMode ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
 
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border border-neutral-200 bg-white text-neutral-700 md:hidden dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300"
+            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-md border border-neutral-200 bg-white text-neutral-700 md:hidden dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300"
             aria-label="Toggle menu"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -116,7 +113,6 @@ export function Navbar({
         </div>
       </div>
 
-      {/* Mobile Menu */}
       {mobileOpen && (
         <div className="border-t border-neutral-200 bg-white px-5 py-3 md:hidden dark:border-neutral-800 dark:bg-[#0C0E12]">
           <nav className="flex flex-col gap-1">
@@ -125,7 +121,7 @@ export function Navbar({
                 key={item.id}
                 type="button"
                 onClick={() => handleLinkClick(item.id)}
-                className="cursor-pointer rounded-md px-2 py-2 text-left text-sm font-medium text-neutral-700 hover:bg-neutral-100 dark:text-neutral-300 dark:hover:bg-neutral-900"
+                className="cursor-pointer rounded-md px-2 py-2.5 text-left text-[15px] font-medium text-neutral-700 hover:bg-neutral-100 dark:text-neutral-300 dark:hover:bg-neutral-900"
               >
                 {item.label}
               </button>
