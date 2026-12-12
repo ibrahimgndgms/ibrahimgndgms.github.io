@@ -41,9 +41,15 @@ export function Navbar({
         <button
           type="button"
           onClick={onNavigateHome}
-          className="shrink-0 cursor-pointer whitespace-nowrap text-left focus:outline-none"
+          className="group inline-flex shrink-0 cursor-pointer items-center gap-2.5 whitespace-nowrap text-left focus:outline-none"
         >
-          <span className="text-[15px] font-semibold tracking-tight text-neutral-950 transition-colors hover:text-[#0070F2] sm:text-base dark:text-neutral-100 dark:hover:text-[#4DA3FF]">
+          <img
+            src="./favicon.svg?v=2"
+            alt=""
+            aria-hidden="true"
+            className="h-7 w-7 shrink-0 rounded-md transition-transform group-hover:scale-[1.03]"
+          />
+          <span className="text-[15px] font-semibold tracking-tight text-neutral-950 transition-colors group-hover:text-[#0070F2] sm:text-base dark:text-neutral-100 dark:group-hover:text-[#4DA3FF]">
             {PROFILE.name}
           </span>
         </button>
