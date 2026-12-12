@@ -4,16 +4,13 @@ import {
   ArrowRight,
   ArrowUpRight,
   Check,
-  ChevronDown,
   ChevronLeft,
   ChevronRight,
-  Copy,
   Expand,
   Github,
 } from 'lucide-react';
 import { CASE_STUDIES, UI_COPY } from '../data/portfolioData';
 import type { Language, ProjectCaseStudy, ProjectScreenshot } from '../types/portfolio';
-import { ArchitectureFlow } from './ArchitectureFlow';
 
 interface ProjectDetailPageProps {
   project: ProjectCaseStudy;
@@ -31,16 +28,12 @@ export function ProjectDetailPage({
   onOpenLightbox,
 }: ProjectDetailPageProps) {
   const [selectedShot, setSelectedShot] = useState(0);
-  const [showCode, setShowCode] = useState(false);
-  const [copiedCode, setCopiedCode] = useState(false);
 
   const copy = UI_COPY[lang].projects;
   const m = copy.modal;
 
   useEffect(() => {
     setSelectedShot(0);
-    setShowCode(false);
-    setCopiedCode(false);
   }, [project.id]);
 
   const currentIdx = CASE_STUDIES.findIndex((p) => p.id === project.id);
@@ -63,20 +56,9 @@ export function ProjectDetailPage({
     setSelectedShot((prev) => (prev + 1) % project.screenshots.length);
   };
 
-  const handleCopyCode = async () => {
-    if (!project.codeSnippet) return;
-    try {
-      await navigator.clipboard.writeText(project.codeSnippet.code);
-      setCopiedCode(true);
-      setTimeout(() => setCopiedCode(false), 1800);
-    } catch {
-      setCopiedCode(false);
-    }
-  };
-
   return (
     <article className="min-h-screen bg-white pb-20 pt-8 sm:pt-12 dark:bg-[#0C0E12]">
-      {/* Editorial Header (max-w-4xl) */}
+      {/* Minimal Header — Title flows straight into Screenshots */}
       <div className="mx-auto max-w-4xl px-5 sm:px-8">
         <button
           type="button"
@@ -87,50 +69,40 @@ export function ProjectDetailPage({
           <span>{lang === 'en' ? 'Personal Projects' : 'Kişisel Projelerim'}</span>
         </button>
 
-        <header className="mt-7 border-b border-neutral-200 pb-8 dark:border-neutral-800">
+        <header className="mt-6">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-neutral-500 dark:text-neutral-400">
             <span className="font-medium text-[#0070F2] dark:text-[#4DA3FF]">
               {project.categoryLabel[lang]}
             </span>
             <span>·</span>
             <span className="font-mono">{project.date[lang]}</span>
-            <span>·</span>
-            <span className="font-mono">{project.systemObject}</span>
           </div>
 
-          <h1 className="mt-3 text-3xl font-bold tracking-tight text-neutral-950 sm:text-4xl dark:text-white">
-            {project.title[lang]}
-          </h1>
+          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-4">
+            <h1 className="text-3xl font-bold tracking-tight text-neutral-950 sm:text-4xl dark:text-white">
+              {project.title[lang]}
+            </h1>
 
-          <p className="mt-3 text-lg leading-relaxed text-neutral-600 dark:text-neutral-300">
-            {project.subtitle[lang]}
-          </p>
-
-          <div className="mt-6 flex flex-wrap items-center gap-4">
             {project.githubUrl && (
               <a
                 href={project.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg bg-[#0070F2] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#005BC5]"
+                className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-[#0070F2] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#005BC5]"
               >
                 <Github className="h-4 w-4" />
                 <span>{copy.githubBtn}</span>
                 <ArrowUpRight className="h-4 w-4" />
               </a>
             )}
-            <span className="font-mono text-sm text-neutral-500 dark:text-neutral-400">
-              {project.badge[lang]}
-            </span>
           </div>
         </header>
       </div>
 
-      {/* Wide, Fixed-Dimension Interactive Screen Showcase (max-w-6xl with Side Arrows) */}
+      {/* Wide, Fixed-Dimension Interactive Screen Showcase right below Title */}
       {hasShots && activeShot && (
-        <section className="mx-auto mt-10 max-w-6xl px-4 sm:px-6 lg:px-8">
+        <section className="mx-auto mt-8 max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3 sm:gap-4">
-            {/* Left Side Arrow */}
             {project.screenshots.length > 1 && (
               <button
                 type="button"
@@ -142,9 +114,8 @@ export function ProjectDetailPage({
               </button>
             )}
 
-            {/* Fixed-Size Framed Viewer Card */}
             <div className="min-w-0 flex-1 overflow-hidden rounded-xl border border-neutral-200 bg-[#F8F9FA] dark:border-neutral-800 dark:bg-[#11141B]">
-              {/* Strictly Fixed-Height Image Stage (Zero Layout Jump) */}
+              {/* Fixed-Height Image Stage */}
               <div className="relative h-[260px] w-full p-3 sm:h-[420px] sm:p-4 lg:h-[520px]">
                 <button
                   type="button"
@@ -163,14 +134,13 @@ export function ProjectDetailPage({
                 </button>
               </div>
 
-              {/* Fixed-Min-Height Caption & Thumbnail Strip */}
+              {/* Fixed-Height Caption & Thumbnail Strip */}
               <div className="border-t border-neutral-200 bg-white px-5 py-4 sm:px-6 dark:border-neutral-800 dark:bg-[#11141B]">
                 <div className="min-h-[68px]">
                   <div className="flex items-center justify-between gap-3">
                     <span className="font-mono text-xs font-semibold text-[#0070F2] dark:text-[#4DA3FF]">
                       {activeShot.tag[lang]}
                     </span>
-                    {/* Mobile-only side arrows */}
                     {project.screenshots.length > 1 && (
                       <div className="flex items-center gap-1.5 sm:hidden">
                         <button
@@ -197,7 +167,6 @@ export function ProjectDetailPage({
                   </p>
                 </div>
 
-                {/* Clean Thumbnail Switcher Strip */}
                 {project.screenshots.length > 1 && (
                   <div className="no-scrollbar mt-3 flex gap-2.5 overflow-x-auto pb-1">
                     {project.screenshots.map((shot, idx) => (
@@ -225,7 +194,6 @@ export function ProjectDetailPage({
               </div>
             </div>
 
-            {/* Right Side Arrow */}
             {project.screenshots.length > 1 && (
               <button
                 type="button"
@@ -240,7 +208,7 @@ export function ProjectDetailPage({
         </section>
       )}
 
-      {/* Editorial Body Sections (max-w-4xl) */}
+      {/* Clean Editorial Body Sections (max-w-4xl) */}
       <div className="mx-auto max-w-4xl px-5 sm:px-8">
         {/* Overview: Problem & Architectural Solution */}
         <section className="mt-12 border-t border-neutral-200 pt-9 dark:border-neutral-800">
@@ -280,30 +248,6 @@ export function ProjectDetailPage({
           </ul>
         </section>
 
-        {/* System Architecture & Tech Stack */}
-        <section className="mt-12 border-t border-neutral-200 pt-9 dark:border-neutral-800">
-          <h2 className="text-xl font-semibold text-neutral-950 dark:text-white">
-            {copy.archLabel}
-          </h2>
-
-          <div className="mt-5 rounded-xl border border-neutral-200 bg-[#FAFAFA] p-5 dark:border-neutral-800 dark:bg-[#11141B]">
-            <ArchitectureFlow nodes={project.architectureFlow} lang={lang} />
-          </div>
-
-          <p className="mt-5 text-[15px] leading-8 text-neutral-600 dark:text-neutral-300">
-            {project.tags.map((tag, idx) => (
-              <span key={tag}>
-                <span className="font-mono text-sm text-neutral-800 dark:text-neutral-200">
-                  {tag}
-                </span>
-                {idx < project.tags.length - 1 && (
-                  <span className="mx-2 text-neutral-300 dark:text-neutral-700">·</span>
-                )}
-              </span>
-            ))}
-          </p>
-        </section>
-
         {/* Technical Objects Table */}
         <section className="mt-12 border-t border-neutral-200 pt-9 dark:border-neutral-800">
           <h2 className="text-xl font-semibold text-neutral-950 dark:text-white">
@@ -338,7 +282,7 @@ export function ProjectDetailPage({
           </div>
         </section>
 
-        {/* Key Engineering Decisions + Clean Collapsible Code Excerpt */}
+        {/* Key Engineering Decisions */}
         <section className="mt-12 border-t border-neutral-200 pt-9 dark:border-neutral-800">
           <h2 className="text-xl font-semibold text-neutral-950 dark:text-white">
             {m.engineering}
@@ -359,71 +303,6 @@ export function ProjectDetailPage({
               </div>
             ))}
           </div>
-
-          {/* Clean Expandable Code Block */}
-          {project.codeSnippet && (
-            <div className="mt-8 overflow-hidden rounded-xl border border-neutral-200 bg-[#F8F9FA] dark:border-neutral-800 dark:bg-[#11141B]">
-              <button
-                type="button"
-                onClick={() => setShowCode((prev) => !prev)}
-                className="flex w-full cursor-pointer items-center justify-between bg-white px-5 py-3.5 text-left transition-colors hover:bg-neutral-50 dark:bg-[#151922] dark:hover:bg-neutral-900"
-                aria-expanded={showCode}
-              >
-                <div className="flex flex-wrap items-center gap-3">
-                  <span className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
-                    {project.codeSnippet.title[lang]}
-                  </span>
-                  <span className="font-mono text-xs uppercase text-neutral-400">
-                    {project.codeSnippet.language}
-                  </span>
-                </div>
-                <span className="inline-flex items-center gap-1.5 text-sm font-medium text-[#0070F2] dark:text-[#4DA3FF]">
-                  <span>
-                    {showCode
-                      ? lang === 'en'
-                        ? 'Hide code'
-                        : 'Kodu gizle'
-                      : lang === 'en'
-                        ? 'View code'
-                        : 'Kodu göster'}
-                  </span>
-                  <ChevronDown
-                    className={`h-4 w-4 transition-transform ${showCode ? 'rotate-180' : ''}`}
-                  />
-                </span>
-              </button>
-
-              {showCode && (
-                <div className="border-t border-neutral-200 dark:border-neutral-800">
-                  <div className="flex items-center justify-between border-b border-neutral-200/80 bg-[#F3F4F6]/70 px-4 py-2 dark:border-neutral-800 dark:bg-[#131720]">
-                    <span className="font-mono text-xs uppercase text-neutral-500 dark:text-neutral-400">
-                      {project.codeSnippet.language}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={handleCopyCode}
-                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-neutral-200 bg-white px-2.5 py-1 text-xs font-medium text-neutral-700 transition-colors hover:border-[#0070F2] hover:text-[#0070F2] dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-neutral-600 dark:hover:bg-neutral-800"
-                    >
-                      {copiedCode ? (
-                        <>
-                          <Check className="h-3.5 w-3.5 text-emerald-600" />
-                          <span>{lang === 'en' ? 'Copied' : 'Kopyalandı'}</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="h-3.5 w-3.5" />
-                          <span>{lang === 'en' ? 'Copy' : 'Kopyala'}</span>
-                        </>
-                      )}
-                    </button>
-                  </div>
-                  <pre className="custom-scroll overflow-x-auto p-4 font-mono text-[13px] leading-relaxed text-neutral-800 sm:p-5 dark:text-neutral-200">
-                    <code>{project.codeSnippet.code}</code>
-                  </pre>
-                </div>
-              )}
-            </div>
-          )}
         </section>
 
         {/* Prev / Next Project Navigation */}

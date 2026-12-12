@@ -93,10 +93,7 @@ export function CaseStudyCard({ project, lang, onSelectProject }: CaseStudyCardP
           </p>
         </div>
 
-        <div className="mt-5 flex items-center justify-between gap-3 border-t border-neutral-100 pt-4 dark:border-neutral-800/80">
-          <span className="truncate font-mono text-xs text-neutral-500 dark:text-neutral-400">
-            {project.tags.slice(0, 3).join(' · ')}
-          </span>
+        <div className="mt-5 flex items-center justify-end border-t border-neutral-100 pt-4 dark:border-neutral-800/80">
           <span className="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-[#0070F2] transition-transform group-hover:translate-x-0.5 dark:text-[#4DA3FF]">
             <span>{lang === 'en' ? 'Case Study' : 'İncele'}</span>
             <ArrowRight className="h-4 w-4" />

@@ -67,7 +67,7 @@ export function CvPreviewModal({ open, lang, onClose }: CvPreviewModalProps) {
               className="inline-flex items-center gap-1.5 rounded-lg bg-[#0070F2] px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-[#005BC5] sm:text-sm"
             >
               <Download className="h-3.5 w-3.5" />
-              <span>{lang === 'en' ? 'Download PDF' : 'PDF İndir'}</span>
+              <span>{lang === 'en' ? 'Download' : 'İndir'}</span>
             </a>
 
             <button

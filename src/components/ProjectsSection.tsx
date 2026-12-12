@@ -93,17 +93,10 @@ export function ProjectsSection({ lang, onSelectProject }: ProjectsSectionProps)
     >
       {/* Header aligned to main content column */}
       <div className="mx-auto max-w-5xl px-5 sm:px-8">
-        <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
-          <div>
-            <h2 className="text-2xl font-bold tracking-tight text-neutral-950 sm:text-3xl dark:text-white">
-              {copy.title}
-            </h2>
-            <p className="mt-2 text-base text-neutral-500 dark:text-neutral-400">
-              {lang === 'en'
-                ? 'Select a project to open the full architecture report and screens.'
-                : 'Tam mimari rapor, teknik tablolar ve ekran görüntüleri için bir proje seçin.'}
-            </p>
-          </div>
+        <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-center">
+          <h2 className="text-2xl font-bold tracking-tight text-neutral-950 sm:text-3xl dark:text-white">
+            {copy.title}
+          </h2>
 
           <div
             className="flex flex-wrap gap-1.5 lg:flex-nowrap"

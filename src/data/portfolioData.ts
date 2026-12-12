@@ -120,7 +120,7 @@ export const UI_COPY: Record<
       valueProp:
         '4th-year Computer Engineering student building end-to-end SAP solutions across Classic ABAP, modern ABAP Cloud (Managed RAP, CDS, BTP), and live production integrations. Focused on Clean Core extensibility, role- and instance-based authorization, and automated ABAP Unit & ATC quality assurance.',
       ctaProjects: 'Explore Projects',
-      ctaCv: 'CV (PDF)',
+      ctaCv: 'CV',
       landscapeTitle: 'Engineering Snapshot',
       landscapeStatus: 'Clean Core Verified',
       availability: 'Open to SAP ABAP / BTP RAP roles & enterprise collaborations',
@@ -191,11 +191,11 @@ export const UI_COPY: Record<
       eyebrow: 'Get in Touch',
       title: 'Let’s Build Reliable SAP Systems',
       subtitle:
-        'Available for Junior SAP ABAP / BTP RAP Developer roles, global consultancy teams, long-term internships, and enterprise integration projects.',
+        'Available for SAP ABAP / BTP RAP Developer roles, global consultancy teams, long-term internships, and enterprise integration projects.',
       copyEmail: 'Copy Email',
       copied: 'Copied to clipboard',
       sendEmail: 'Send Email',
-      downloadCv: 'Preview CV (PDF)',
+      downloadCv: 'Preview CV',
       locationLabel: 'Location',
     },
     footer: {
@@ -216,7 +216,7 @@ export const UI_COPY: Record<
       valueProp:
         "Bilgisayar Mühendisliği 4. sınıf öğrencisi olarak Classic ABAP'tan modern ABAP Cloud (Managed RAP, CDS, BTP) mimarilerine ve canlı sistem entegrasyonlarına kadar uçtan uca SAP çözümleri geliştiriyorum. Clean Core standartları, rol/instance bazlı yetkilendirme ve otomatik ABAP Unit / ATC test disiplinleriyle çalışıyorum.",
       ctaProjects: 'Projeleri İncele',
-      ctaCv: 'CV (PDF)',
+      ctaCv: 'CV',
       landscapeTitle: 'Mühendislik Özeti',
       landscapeStatus: 'Clean Core Doğrulamalı',
       availability: 'SAP ABAP / BTP RAP pozisyonları ve kurumsal projeler için ulaşılabilir',
@@ -287,11 +287,11 @@ export const UI_COPY: Record<
       eyebrow: 'İletişim',
       title: 'Kurumsal SAP Projelerinde Birlikte Çalışalım',
       subtitle:
-        'Junior SAP ABAP / BTP RAP Developer rolleri, global danışmanlık ekipleri, uzun dönem staj veya proje bazlı iş birlikleri için doğrudan ulaşabilirsiniz.',
+        'SAP ABAP / BTP RAP Developer rolleri, global danışmanlık ekipleri, uzun dönem staj veya proje bazlı iş birlikleri için doğrudan ulaşabilirsiniz.',
       copyEmail: 'E-postayı Kopyala',
       copied: 'Panoya kopyalandı',
       sendEmail: 'E-posta Gönder',
-      downloadCv: 'CV Önizle (PDF)',
+      downloadCv: 'CV Önizle',
       locationLabel: 'Konum',
     },
     footer: {
