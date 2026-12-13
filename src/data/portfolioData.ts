@@ -1398,7 +1398,7 @@ export const TECH_CATEGORIES: TechCategory[] = [
 
 export const SAP_COURSES: SapCourse[] = [
   {
-    code: 'S4D427',
+    code: 'S4D437',
     title: 'Building Transactional Apps with the ABAP RESTful Application Programming Model (RAP)',
     level: 'Advanced',
     date: { en: 'Nov 2026', tr: 'Kas 2026' },

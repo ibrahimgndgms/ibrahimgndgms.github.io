@@ -50,7 +50,7 @@ export function CvPreviewModal({ open, lang, onClose }: CvPreviewModalProps) {
 
           <div className="flex items-center gap-2">
             <a
-              href={PROFILE.cvPdfPath}
+              href={`${PROFILE.cvPdfPath}?v=2`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 rounded-lg border border-neutral-300 bg-white px-3 py-1.5 text-xs font-medium text-neutral-700 transition-colors hover:border-neutral-400 hover:bg-neutral-50 sm:text-sm dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-neutral-600 dark:hover:bg-neutral-800"
@@ -62,7 +62,7 @@ export function CvPreviewModal({ open, lang, onClose }: CvPreviewModalProps) {
             </a>
 
             <a
-              href={PROFILE.cvPdfPath}
+              href={`${PROFILE.cvPdfPath}?v=2`}
               download={PROFILE.cvFileName}
               className="inline-flex items-center gap-1.5 rounded-lg bg-[#0070F2] px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-[#005BC5] sm:text-sm"
             >
@@ -84,7 +84,7 @@ export function CvPreviewModal({ open, lang, onClose }: CvPreviewModalProps) {
         {/* Embedded PDF Viewer */}
         <div className="relative flex-1 bg-[#F5F6F7] dark:bg-[#0C0E12]">
           <iframe
-            src={`${PROFILE.cvPdfPath}#view=FitH`}
+            src={`${PROFILE.cvPdfPath}?v=2#view=FitH`}
             title={lang === 'en' ? 'İbrahim Gündoğmuş CV PDF Preview' : 'İbrahim Gündoğmuş CV PDF Önizleme'}
             className="h-full w-full border-0"
           />
@@ -98,7 +98,7 @@ export function CvPreviewModal({ open, lang, onClose }: CvPreviewModalProps) {
               : 'Önizleme cihazınızda görünmüyorsa yeni sekmede açabilir veya doğrudan PDF olarak indirebilirsiniz.'}
           </span>
           <a
-            href={PROFILE.cvPdfPath}
+            href={`${PROFILE.cvPdfPath}?v=2`}
             download={PROFILE.cvFileName}
             className="font-medium text-[#0070F2] hover:underline dark:text-[#4DA3FF]"
           >
