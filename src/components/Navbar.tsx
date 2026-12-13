@@ -75,18 +75,6 @@ export function Navbar({
           >
             <button
               type="button"
-              onClick={() => onToggleLang('en')}
-              className={`cursor-pointer rounded px-2 py-1 text-xs font-medium transition-colors sm:px-2.5 sm:text-[13px] ${
-                lang === 'en'
-                  ? 'bg-white text-[#0070F2] shadow-2xs dark:bg-neutral-800 dark:text-[#4DA3FF]'
-                  : 'text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-200'
-              }`}
-              aria-pressed={lang === 'en'}
-            >
-              EN
-            </button>
-            <button
-              type="button"
               onClick={() => onToggleLang('tr')}
               className={`cursor-pointer rounded px-2 py-1 text-xs font-medium transition-colors sm:px-2.5 sm:text-[13px] ${
                 lang === 'tr'
@@ -96,6 +84,18 @@ export function Navbar({
               aria-pressed={lang === 'tr'}
             >
               TR
+            </button>
+            <button
+              type="button"
+              onClick={() => onToggleLang('en')}
+              className={`cursor-pointer rounded px-2 py-1 text-xs font-medium transition-colors sm:px-2.5 sm:text-[13px] ${
+                lang === 'en'
+                  ? 'bg-white text-[#0070F2] shadow-2xs dark:bg-neutral-800 dark:text-[#4DA3FF]'
+                  : 'text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-200'
+              }`}
+              aria-pressed={lang === 'en'}
+            >
+              EN
             </button>
           </div>
 

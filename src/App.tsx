@@ -22,7 +22,7 @@ function parseProjectIdFromHash(): string | null {
 export function App() {
   const [lang, setLang] = useState<Language>(() => {
     const saved = localStorage.getItem('sap_portfolio_lang');
-    return saved === 'tr' ? 'tr' : 'en';
+    return saved === 'en' ? 'en' : 'tr';
   });
 
   const [darkMode, setDarkMode] = useState<boolean>(() => {
